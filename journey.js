@@ -1346,7 +1346,7 @@
         '</svg>' + '</div>';
 
     /* The Formula Student car Niklas led the driverless team of: black, seen
-       from the front quarter, small and far off below About. An original
+       from the front quarter, small and far off in the middle of About. An original
        model, rendered once with flat two-tone shading so it shares the
        planets' hard terminators (assets/racecar.png). It is the driverless
        car: LiDAR on the front wing, camera on the hoop, no one aboard. */

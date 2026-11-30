@@ -13,24 +13,9 @@ html.journey {
     --sky-band-v: 96px;
     --card-w: min(1120px, calc(100vw - 64px));
 
-    /* The logbook cards are glass, not paper: the sky shows through them and the
-       stars stay visible behind the text. --glass-tint is the one dial — raise it
-       for more paper, lower it for more space. --glass-solid is the same tint
-       opaque, for the "more below" fade.
-
-       No backdrop-filter: a blurred backdrop has to be recomputed on every frame
-       in which anything on the page animates, and this page always has something
-       moving, so it cost ~36 of the 60 frames per second at rest. The tint does
-       the legibility work on its own. */
-    --glass-tint: 0.34;
-    --glass-bg: rgba(14, 14, 18, var(--glass-tint));
-    --glass-solid: rgba(14, 14, 18, 0.9);
-    --glass-edge: rgba(237, 230, 216, 0.14);
-}
-
-html.journey body.dark-mode {
-    --glass-bg: rgba(18, 16, 13, calc(var(--glass-tint) + 0.06));
-    --glass-solid: rgba(18, 16, 13, 0.9);
+    /* No cards: every stop's content floats straight on the sky, like the
+       start page. .panel-card is still the box that lays a stop out and
+       scrolls it when it is tall; it just paints nothing. */
 }
 
 /* Sky — one fixed deep-space backdrop behind everything (JS-injected) */
@@ -48,7 +33,7 @@ html.journey .panel-card {
     --text-subtle: #8B8275;
     --bg-color: rgba(237, 230, 216, 0.05);
     --section-bg: rgba(237, 230, 216, 0.05);
-    --card-bg: rgba(237, 230, 216, 0.05); /* inner tiles: a frosted pane on the glass */
+    --card-bg: rgba(237, 230, 216, 0.05);
     --border-color: rgba(237, 230, 216, 0.16);
     --border-soft: rgba(237, 230, 216, 0.08);
     --shadow-color: rgba(0, 0, 0, 0.3);
@@ -58,17 +43,38 @@ html.journey .panel-card {
     color: var(--text-color);
 }
 
-/* The tiles that hard-code `background: white` in styles.css (the dark-mode
-   rules already resolve var(--card-bg), so this covers the light mode).
-   .highlight-item is not among them any more — it carries no card. */
+/* The stat tiles and the contact form float free too (styles.css gives them a
+   white or frosted tile, in both colour modes) */
 html.journey .panel-card .stat-item,
-html.journey .panel-card .contact-form {
-    background: var(--card-bg);
-    border: 1px solid var(--border-soft);
-    box-shadow: none;
+html.journey .panel-card .contact-form,
+body.dark-mode .panel-card .stat-item,
+body.dark-mode .panel-card .contact-form {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
 }
 
-/* Form controls default to the UA's white; give them the same frosted pane */
+/* The inner boxes go as well: the research areas and the frames around the
+   publication and project carousels float on the sky like everything else.
+   Borders turn transparent rather than vanish, so nothing reflows. The
+   research tilt-on-hover (script.js) has no card left to tilt, so it stays
+   flat here. */
+html.journey .panel-card .research-card,
+html.journey .panel-card .publication-card,
+html.journey .panel-card .github-project-card,
+html.journey .panel-card .publications-viewport,
+html.journey .panel-card .github-projects-viewport {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html.journey .panel-card .research-card {
+    transform: none !important;
+}
+
+/* Form controls keep an outline (a field you cannot see is hard to type
+   into), on a faint pane instead of the UA's white */
 html.journey .panel-card input,
 html.journey .panel-card textarea {
     background: var(--section-bg);
@@ -351,11 +357,17 @@ html.journey-h .panel-card {
     overscroll-behavior: contain;
     scrollbar-width: thin;
     z-index: 2;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-edge);
-    border-radius: 18px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
-    padding: 2.5rem 2rem 0; /* bottom padding lives on .container so the sticky hint reaches the card's edge */
+    padding: 2.5rem 2rem 0; /* bottom padding lives on .container so the sticky hint reaches the box's edge */
+}
+
+/* A stop taller than the screen scrolls in place; with no card edge to stop
+   at, its text fades out into the sky instead of being cut off. The second
+   mask layer keeps the chevron's corner clear of the fade. */
+html.journey-h .panel-card.has-more {
+    -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 72px), transparent calc(100% - 6px)),
+                  linear-gradient(#000, #000) right bottom / 72px 30px no-repeat;
+    mask: linear-gradient(to bottom, #000 calc(100% - 72px), transparent calc(100% - 6px)),
+          linear-gradient(#000, #000) right bottom / 72px 30px no-repeat;
 }
 
 html.journey-h .panel-card > .container {
@@ -489,8 +501,8 @@ html.journey-h .rc-header-cardiac .cardiac-ecg-bg {
     display: none;
 }
 
-/* "More below" hint (JS-injected last child, toggled via .has-more): the fade
-   is solid in its lower half so the chevron always sits on paper, not on text */
+/* "More below" hint (JS-injected last child, toggled via .has-more): a chevron
+   in the bottom-right corner, which the box's fade mask leaves unfaded */
 html.journey-h .panel-more {
     position: sticky;
     bottom: 0;
@@ -500,7 +512,6 @@ html.journey-h .panel-more {
     height: 64px;
     margin: -64px -2rem 0;
     padding: 0 1.5rem 8px 0;
-    background: linear-gradient(to bottom, transparent 0, var(--glass-solid) 75%);
     color: var(--text-muted);
     font-size: 0.8rem;
     opacity: 0;
@@ -543,10 +554,6 @@ html.journey-v .panel-card {
     padding: 1.75rem 1.25rem;
     max-height: none;
     overflow: visible;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-edge);
-    border-radius: 16px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
 }
 
 /* The last band holds no planet: let the footer card follow more closely */
@@ -649,7 +656,7 @@ section[id] {
     display: none;
 }
 
-/* The pilot flies BEHIND the track, so it shows through the glass cards and can
+/* The pilot flies BEHIND the track, so it passes under the content and can
    cross the whole screen without ever covering a word. Parked on the Earth it
    comes to the front, otherwise the hero's own planet would hide it. */
 html.journey .jr-pilot.is-grounded {
@@ -923,8 +930,8 @@ html.journey .jp-disc::before {
 
 /* Horizontal journey: every planet hangs in a different part of its panel —
    one high on the right, the next low on the left, the giant half off the
-   bottom — so no two stops look alike. The cards are glass, so a planet
-   behind one still shows through; --jp-x/--jp-y are its offsets from the
+   bottom — so no two stops look alike. A planet may sit behind a stop's
+   content; --jp-x/--jp-y are its offsets from the
    panel's top-left, and --jp-reach keeps moons and rings out of the edges. */
 html.journey-h .jp-body {
     top: var(--jp-y, calc(var(--nav-h) + var(--sky-band) - 0.45 * var(--jp-size)));
@@ -1468,7 +1475,7 @@ html.journey .jp-moon-triton {
 }
 
 /* ------------------------------------------------------------
-   James Webb in the lower-left of Research, behind the glass.
+   James Webb in the lower-left of Research, behind the content.
    ------------------------------------------------------------ */
 html.journey .jp-webb {
     position: absolute;
@@ -1500,9 +1507,8 @@ html.journey-v .jp-webb svg {
 }
 
 /* ------------------------------------------------------------
-   The racecar, far off at the lower right of About: small, a little dim
-   and soft, with its nose tucked behind the card's glass edge so it reads
-   as further back than the card. Still on purpose.
+   The racecar, far off in the middle of About, behind the words: small,
+   a little dim and soft, so it reads as deep in the sky. Still on purpose.
    ------------------------------------------------------------ */
 html.journey .jp-racecar {
     position: absolute;
@@ -1512,11 +1518,11 @@ html.journey .jp-racecar {
     filter: blur(0.35px) drop-shadow(0 0 12px rgba(150, 170, 210, 0.12));
 }
 
-/* sized by height so on a short laptop screen it stays clear of the stat tiles */
 html.journey-h .jp-racecar {
-    right: 3%;
-    bottom: 4%;
+    left: 50%;
+    top: 50%;
     width: clamp(120px, 17vh, 160px);
+    transform: translate(-50%, -50%);
 }
 
 html.journey .jp-racecar img {
