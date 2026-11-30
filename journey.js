@@ -1345,12 +1345,19 @@
         '<polygon points="96.0,43.0 103.8,47.5 103.8,56.5 96.0,61.0 88.2,56.5 88.2,47.5" fill="#22201C" stroke="#4A443A" stroke-width="0.6"/>' +
         '</svg>' + '</div>';
 
-    /* The Formula Student car Niklas led the driverless team of — an original
-       line drawing (assets/racecar.svg, drawn in VectorCraft) in the same hand
-       as the planets, not the team's CAD. It drifts weightless below About. */
-    var RACECAR = '<div class="jp-racecar" aria-hidden="true">' +
-        '<img src="assets/racecar.svg" alt="" width="608" height="256" decoding="async">' +
-        '</div>';
+    /* The Formula Student car Niklas led the driverless team of, turning
+       weightless below About. It is 3D (racecar3d.js, built from primitives on
+       three.js — an original model, not the team's CAD), loaded only once the
+       page is idle on the desktop journey. Should the module or WebGL fail,
+       the flat line drawing (assets/racecar.svg) takes its place. */
+    var RACECAR = '<div class="jp-racecar" aria-hidden="true"></div>';
+    var RACECAR_FLAT = '<img src="assets/racecar.svg" alt="" width="608" height="256" decoding="async">';
+    /* the module rides on this file's own ?v= stamp, so a release refreshes both */
+    var CAR_SRC = (function () {
+        var me = document.currentScript;
+        var m = me && /[?&]v=(\d+)/.exec(me.src);
+        return 'racecar3d.js' + (m ? '?v=' + m[1] : '');
+    })();
 
     var BEYOND = '<div class="jp-beyond">' +
         '<span class="jp-pale-dot"></span>' +
@@ -1489,11 +1496,43 @@
         observe();
     }
 
+    /* ---- the 3D racecar: fetched when the page is idle, desktop only ---- */
+    var carQueued = false;
+
+    function flatCar(host) {
+        host.setAttribute('data-car', 'flat');
+        host.innerHTML = RACECAR_FLAT;
+        host.classList.add('is-flat', 'is-ready');
+    }
+
+    function loadCar() {
+        var host = document.querySelector('.panel[data-planet="mars"] .jp-racecar');
+        if (!host || host.hasAttribute('data-car') || journey.mode !== 'h') { return; }
+        host.setAttribute('data-car', 'loading');
+        host.addEventListener('racecar:fail', function () { flatCar(host); });
+        var tag = document.createElement('script');
+        tag.type = 'module';
+        tag.src = CAR_SRC;
+        tag.onerror = function () { flatCar(host); };   /* offline, or the CDN is blocked */
+        document.head.appendChild(tag);
+    }
+
+    function queueCar() {
+        if (carQueued || journey.mode !== 'h') { return; }
+        carQueued = true;
+        var go = function () {
+            if (window.requestIdleCallback) { window.requestIdleCallback(loadCar, { timeout: 3000 }); }
+            else { setTimeout(loadCar, 1200); }
+        };
+        if (document.readyState === 'complete') { go(); } else { window.addEventListener('load', go); }
+    }
+
     /* ---- init ---- */
     inject();
     injectMoonDots();
     observe();
-    document.addEventListener('journey:modechange', onModeChange);
+    queueCar();
+    document.addEventListener('journey:modechange', function () { onModeChange(); queueCar(); });
 })();
 
 

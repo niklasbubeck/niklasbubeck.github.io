@@ -1500,33 +1500,53 @@ html.journey-v .jp-webb svg {
 }
 
 /* ------------------------------------------------------------
-   The racecar, drifting weightless at the lower right of About.
-   Behind the glass like the droplet; one slow transform loop, paused
-   whenever About is not the stop you are near.
+   The racecar, turning weightless at the lower right of About, behind the
+   glass like the droplet. A WebGL canvas drawn by racecar3d.js, which only
+   renders while it is on screen; it fades in once its first frame is up.
+   No filter on it: a filter over a canvas re-rasterises every frame.
+   If the 3D cannot load, the flat drawing (.is-flat) drifts here instead.
    ------------------------------------------------------------ */
 html.journey .jp-racecar {
     position: absolute;
     z-index: 1;
     pointer-events: none;
-    animation: jpCarDrift 16s ease-in-out infinite;
-    animation-play-state: paused;
-    filter: drop-shadow(0 0 18px rgba(200, 70, 47, 0.14));
+    opacity: 0;
+    transition: opacity 1.4s ease;
 }
 
-html.journey .panel.is-near .jp-racecar {
-    animation-play-state: running;
+html.journey .jp-racecar.is-ready {
+    opacity: 1;
 }
 
 html.journey-h .jp-racecar {
-    right: 3.5%;
-    bottom: 7%;
-    width: 300px;
+    right: 1%;
+    bottom: 1.5%;
+    width: 450px;
+    height: 300px;
 }
 
-html.journey .jp-racecar img {
+html.journey .jp-racecar canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+html.journey .jp-racecar.is-flat {
+    height: auto;
+    width: 300px;
+    filter: drop-shadow(0 0 18px rgba(200, 70, 47, 0.14));
+}
+
+html.journey .jp-racecar.is-flat img {
     display: block;
     width: 100%;
     height: auto;
+    animation: jpCarDrift 16s ease-in-out infinite;
+    animation-play-state: paused;
+}
+
+html.journey .panel.is-near .jp-racecar.is-flat img {
+    animation-play-state: running;
 }
 
 /* no room for it in the phone layout's band, which Mars and the droplet share */
