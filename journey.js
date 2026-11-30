@@ -1481,6 +1481,7 @@
         observer = new IntersectionObserver(function (entries) {
             for (var k = 0; k < entries.length; k++) {
                 entries[k].target.classList.toggle('is-near', entries[k].isIntersecting);
+                if (entries[k].isIntersecting && entries[k].target.id === 'research') { queueViz(); }
             }
         }, { root: journey.mode === 'h' ? document.getElementById('journey-track') : null, rootMargin: '100%' });
         for (var i = 0; i < planetPanels.length; i++) { observer.observe(planetPanels[i]); }
@@ -1489,6 +1490,48 @@
     function onModeChange() {
         if (!journey.active || !journey.mode) { return; }
         observe();
+    }
+
+    /* ---- research visuals: a 3D scene per research area, on hover ----
+       three.js (r128, cdnjs) and research-viz.js load once Research is a
+       stop away, while the page is idle, and only on the desktop journey:
+       phones, the plain page and reduced motion never fetch them. The
+       module rides on this file's ?v= stamp, so a release refreshes both. */
+    var VIZ_SRC = (function () {
+        var me = document.currentScript;
+        var m = me && /[?&]v=(\d+)/.exec(me.src);
+        return 'research-viz.js' + (m ? '?v=' + m[1] : '');
+    })();
+    var THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    var vizState = 0;   /* 0 idle · 1 queued or loading · 2 ready · -1 failed */
+
+    function addScript(src, done) {
+        var tag = document.createElement('script');
+        tag.src = src;
+        tag.onload = function () { done(true); };
+        tag.onerror = function () { done(false); };
+        document.head.appendChild(tag);
+    }
+
+    function loadViz() {
+        if (vizState > 1 || vizState < 0 || journey.mode !== 'h') { return; }
+        vizState = 1;
+        var go = function () {
+            addScript(THREE_SRC, function (ok) {
+                if (!ok) { vizState = -1; return; }
+                addScript(VIZ_SRC, function (ok2) {
+                    vizState = ok2 && window.researchViz ? 2 : -1;
+                    if (vizState === 2) { window.researchViz.attach(document.getElementById('research')); }
+                });
+            });
+        };
+        go();
+    }
+
+    function queueViz() {
+        if (vizState !== 0 || journey.mode !== 'h') { return; }
+        if (window.requestIdleCallback) { window.requestIdleCallback(loadViz, { timeout: 2500 }); }
+        else { setTimeout(loadViz, 800); }
     }
 
     /* ---- init ---- */

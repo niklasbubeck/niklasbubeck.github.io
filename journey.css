@@ -1507,6 +1507,224 @@ html.journey-v .jp-webb svg {
 }
 
 /* ------------------------------------------------------------
+   Research visuals (research-viz.js): hovering an area opens its 3D
+   scene over the opposite column, on a soft patch of night sky with no
+   edge, so the words being read stay in view. Desktop journey only.
+   ------------------------------------------------------------ */
+html.journey .rv-pop {
+    display: none;
+}
+
+html.journey-h .rv-pop {
+    position: absolute;
+    z-index: 6;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 14px 12px;
+    background: rgba(7, 7, 12, 0.97);
+    border-radius: 22px;
+    box-shadow: 0 0 36px 24px rgba(7, 7, 12, 0.97);
+    pointer-events: none;   /* a preview while you hover: the areas under it stay reachable */
+    color: #B3A99C;
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+html.journey-h .rv-pop.is-open {
+    display: flex;
+}
+
+html.journey-h .rv-pop.is-shown {
+    opacity: 1;
+    transform: none;
+}
+
+/* clicking the area pins the scene, so it can be dragged and its buttons used */
+html.journey-h .rv-pop.is-pinned {
+    pointer-events: auto;
+}
+
+.rv-pop:not(.is-pinned) .rv-ctl {
+    opacity: 0.55;
+}
+
+.rv-pop:not(.is-pinned) .rv-hint-pin,
+.rv-pop.is-pinned .rv-hint-hover {
+    display: none;
+}
+
+.rv-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #B3A99C;
+    font-size: 20px;
+    line-height: 30px;
+    cursor: pointer;
+    display: none;
+}
+
+.rv-pop.is-pinned .rv-close {
+    display: block;
+}
+
+.rv-close:hover {
+    color: #EDE6D8;
+}
+
+html.journey-h #research .research-card {
+    cursor: pointer;
+}
+
+.rv-fig {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.rv-fig canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.rv-fig canvas:active {
+    cursor: grabbing;
+}
+
+.rv-fig .hint {
+    position: absolute;
+    left: 2px;
+    bottom: 0;
+    font-size: 12px;
+    color: #8B8275;
+    pointer-events: none;
+}
+
+.rv-cap {
+    margin: 0;
+}
+
+.rv-ctl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.rv-ctl button {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    color: #EDE6D8;
+    background: rgba(237, 230, 216, 0.05);
+    border: 1px solid rgba(237, 230, 216, 0.16);
+    border-radius: 999px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.rv-ctl button:hover {
+    border-color: rgba(237, 230, 216, 0.34);
+}
+
+.rv-ctl button[aria-pressed="true"] {
+    background: #D9A857;
+    border-color: #D9A857;
+    color: #1B160D;
+}
+
+.rv-ctl button:focus-visible {
+    outline: 2px solid #D9A857;
+    outline-offset: 2px;
+}
+
+.rv-sep {
+    width: 8px;
+}
+
+.rv-range {
+    display: flex;
+    flex: 1 1 140px;
+    align-items: center;
+    gap: 8px;
+    min-width: 120px;
+    color: #EDE6D8;
+}
+
+.rv-range input {
+    flex: 1;
+    accent-color: #D9A857;
+}
+
+.rv-read {
+    display: block;
+    min-height: 1.5em;
+    color: #EDE6D8;
+    font-variant-numeric: tabular-nums;
+}
+
+.rv-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 18px;
+}
+
+.rv-b {
+    display: grid;
+    grid-template-columns: 6.6em minmax(0, 1fr) 2.8em;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+    color: #EDE6D8;
+}
+
+.rv-b.on span:first-child {
+    color: #D9A857;
+}
+
+.rv-track {
+    height: 4px;
+    background: rgba(237, 230, 216, 0.13);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.rv-fill {
+    height: 100%;
+    width: 0;
+    background: #C8462F;
+}
+
+.rv-b b {
+    font-weight: 600;
+    text-align: right;
+}
+
+/* while a scene is open, the other areas step back */
+html.journey-h #research .research-card {
+    transition: opacity 0.25s ease;
+}
+
+html.journey-h #research.rv-active .research-card:not(.rv-on) {
+    opacity: 0.3;
+}
+
+/* ------------------------------------------------------------
    The racecar, far off on the right of About at mid-height, beside the
    numbers: small, a little dim and soft, so it reads as deep in the sky.
    Still on purpose.
