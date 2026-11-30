@@ -604,10 +604,7 @@ class ScholarIntegration {
     // Update coauthors section
     updateCoauthors(coauthors) {
         const coauthorsList = document.querySelector('.coauthors-list');
-        if (!coauthorsList) {
-            console.error('Coauthors list element not found!');
-            return;
-        }
+        if (!coauthorsList) { return; }   /* the coauthors block was removed from the page */
 
         if (!coauthors || coauthors.length === 0) {
             coauthorsList.innerHTML = '<div class="coauthor-loading">No coauthors found</div>';
