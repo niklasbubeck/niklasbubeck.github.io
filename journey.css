@@ -1507,8 +1507,9 @@ html.journey-v .jp-webb svg {
 }
 
 /* ------------------------------------------------------------
-   The racecar, far off in the middle of About, behind the words: small,
-   a little dim and soft, so it reads as deep in the sky. Still on purpose.
+   The racecar, far off on the right of About at mid-height, beside the
+   numbers: small, a little dim and soft, so it reads as deep in the sky.
+   Still on purpose.
    ------------------------------------------------------------ */
 html.journey .jp-racecar {
     position: absolute;
@@ -1519,10 +1520,10 @@ html.journey .jp-racecar {
 }
 
 html.journey-h .jp-racecar {
-    left: 50%;
+    right: clamp(16px, 3vw, 56px);
     top: 50%;
     width: clamp(120px, 17vh, 160px);
-    transform: translate(-50%, -50%);
+    transform: translateY(-50%);
 }
 
 html.journey .jp-racecar img {
