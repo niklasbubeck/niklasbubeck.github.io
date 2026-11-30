@@ -1500,66 +1500,34 @@ html.journey-v .jp-webb svg {
 }
 
 /* ------------------------------------------------------------
-   The racecar, turning weightless at the lower right of About, behind the
-   glass like the droplet. A WebGL canvas drawn by racecar3d.js, which only
-   renders while it is on screen; it fades in once its first frame is up.
-   No filter on it: a filter over a canvas re-rasterises every frame.
-   If the 3D cannot load, the flat drawing (.is-flat) drifts here instead.
+   The racecar, far off at the lower right of About: small, a little dim
+   and soft, with its nose tucked behind the card's glass edge so it reads
+   as further back than the card. Still on purpose.
    ------------------------------------------------------------ */
 html.journey .jp-racecar {
     position: absolute;
     z-index: 1;
     pointer-events: none;
-    opacity: 0;
-    transition: opacity 1.4s ease;
+    opacity: 0.88;
+    filter: blur(0.35px) drop-shadow(0 0 12px rgba(150, 170, 210, 0.12));
 }
 
-html.journey .jp-racecar.is-ready {
-    opacity: 1;
-}
-
+/* sized by height so on a short laptop screen it stays clear of the stat tiles */
 html.journey-h .jp-racecar {
-    right: 1%;
-    bottom: 1.5%;
-    width: 450px;
-    height: 300px;
+    right: 3%;
+    bottom: 4%;
+    width: clamp(120px, 17vh, 160px);
 }
 
-html.journey .jp-racecar canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-html.journey .jp-racecar.is-flat {
-    height: auto;
-    width: 300px;
-    filter: drop-shadow(0 0 18px rgba(200, 70, 47, 0.14));
-}
-
-html.journey .jp-racecar.is-flat img {
+html.journey .jp-racecar img {
     display: block;
     width: 100%;
     height: auto;
-    animation: jpCarDrift 16s ease-in-out infinite;
-    animation-play-state: paused;
-}
-
-html.journey .panel.is-near .jp-racecar.is-flat img {
-    animation-play-state: running;
 }
 
 /* no room for it in the phone layout's band, which Mars and the droplet share */
 html.journey-v .jp-racecar {
     display: none;
-}
-
-@keyframes jpCarDrift {
-    0%   { transform: translate(0, 0) rotate(-5deg); }
-    25%  { transform: translate(-8px, -10px) rotate(-3deg); }
-    50%  { transform: translate(-14px, -4px) rotate(-1.5deg); }
-    75%  { transform: translate(-6px, 6px) rotate(-3.5deg); }
-    100% { transform: translate(0, 0) rotate(-5deg); }
 }
 
 /* ------------------------------------------------------------
