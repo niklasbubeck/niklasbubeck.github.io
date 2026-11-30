@@ -450,41 +450,49 @@ html.journey-h .research-grid {
 
 html.journey-h .research-card {
     display: grid;
-    grid-template-columns: 78px minmax(0, 1fr);
-    align-items: center;
-    column-gap: 0.85rem;
+    grid-template-columns: minmax(0, 1fr) 142px;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    column-gap: 1.1rem;
     padding: 0.8rem 1rem 0.85rem;
 }
 
-html.journey-h .research-card .rc-header {
-    grid-column: 1;
-    grid-row: 1;
-    min-height: 0;
-    padding: 0;
-    border-bottom: 0;
-}
-
-html.journey-h .research-card .research-sketch {
-    max-width: 78px;
-}
-
+/* heading across the top; the scene's still sits beside the text, not in front of the heading */
 html.journey-h .research-card h3 {
-    grid-column: 2;
+    grid-column: 1 / -1;
     grid-row: 1;
     padding: 0;
     font-size: 1.15rem;
 }
 
+html.journey-h .research-card .rc-header {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: center;
+    min-height: 0;
+    padding: 0.5rem 0 0;
+    border-bottom: 0;
+}
+
+/* one height for every still, each at its own width, centred in its column */
+html.journey-h .research-card .research-thumb {
+    width: auto;
+    max-width: 142px;
+    height: 108px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
 html.journey-h .research-card p {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 2;
-    padding: 0.6rem 0 0;
+    padding: 0.55rem 0 0;
     font-size: 0.875rem;
     line-height: 1.45;
 }
 
 html.journey-h .research-card .research-tags {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 3;
     padding: 0.45rem 0 0;
     font-size: 0.78rem;
@@ -507,11 +515,6 @@ html.journey-h .research-card .research-tags {
     html.journey-h .research .section-title {
         font-size: 1.85rem;
     }
-}
-
-/* the cardiac card's ECG wash was sized for the banner */
-html.journey-h .rc-header-cardiac .cardiac-ecg-bg {
-    display: none;
 }
 
 /* "More below" hint (JS-injected last child, toggled via .has-more): a chevron
@@ -595,6 +598,23 @@ html.journey-v .beyond .panel-card {
    ------------------------------------------------------------ */
 section[id] {
     scroll-margin-top: 70px;
+}
+
+/* Each research area's mark is a still of its 3D scene (assets/research,
+   rendered from research-viz.js). The renders are light on transparent, so
+   the plain page, which may be light, gets them on a small patch of night. */
+.research-thumb {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 140px;
+    border-radius: 14px;
+    background: #0B0B12;
+}
+
+html.journey .research-thumb {
+    border-radius: 0;
+    background: transparent;
 }
 
 /* The injected "more" hint only renders in the horizontal journey */
