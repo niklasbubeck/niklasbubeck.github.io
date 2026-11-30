@@ -1500,6 +1500,49 @@ html.journey-v .jp-webb svg {
 }
 
 /* ------------------------------------------------------------
+   The racecar, drifting weightless at the lower right of About.
+   Behind the glass like the droplet; one slow transform loop, paused
+   whenever About is not the stop you are near.
+   ------------------------------------------------------------ */
+html.journey .jp-racecar {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    animation: jpCarDrift 16s ease-in-out infinite;
+    animation-play-state: paused;
+    filter: drop-shadow(0 0 18px rgba(200, 70, 47, 0.14));
+}
+
+html.journey .panel.is-near .jp-racecar {
+    animation-play-state: running;
+}
+
+html.journey-h .jp-racecar {
+    right: 3.5%;
+    bottom: 7%;
+    width: 300px;
+}
+
+html.journey .jp-racecar img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* no room for it in the phone layout's band, which Mars and the droplet share */
+html.journey-v .jp-racecar {
+    display: none;
+}
+
+@keyframes jpCarDrift {
+    0%   { transform: translate(0, 0) rotate(-5deg); }
+    25%  { transform: translate(-8px, -10px) rotate(-3deg); }
+    50%  { transform: translate(-14px, -4px) rotate(-1.5deg); }
+    75%  { transform: translate(-6px, 6px) rotate(-3.5deg); }
+    100% { transform: translate(0, 0) rotate(-5deg); }
+}
+
+/* ------------------------------------------------------------
    The droplet, hanging off the left of About. Perfectly still: that
    is the whole character of the thing.
    ------------------------------------------------------------ */

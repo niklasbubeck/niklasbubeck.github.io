@@ -1345,6 +1345,13 @@
         '<polygon points="96.0,43.0 103.8,47.5 103.8,56.5 96.0,61.0 88.2,56.5 88.2,47.5" fill="#22201C" stroke="#4A443A" stroke-width="0.6"/>' +
         '</svg>' + '</div>';
 
+    /* The Formula Student car Niklas led the driverless team of — an original
+       line drawing (assets/racecar.svg, drawn in VectorCraft) in the same hand
+       as the planets, not the team's CAD. It drifts weightless below About. */
+    var RACECAR = '<div class="jp-racecar" aria-hidden="true">' +
+        '<img src="assets/racecar.svg" alt="" width="608" height="256" decoding="async">' +
+        '</div>';
+
     var BEYOND = '<div class="jp-beyond">' +
         '<span class="jp-pale-dot"></span>' +
         '<p class="jp-caption">EARTH · 29 AU BEHIND YOU</p>' +
@@ -1366,6 +1373,9 @@
             if (PLANETS[s.planet]) {
                 if (s.planet === 'mars' && !s.el.querySelector('.jp-droplet')) {
                     s.el.insertAdjacentHTML('afterbegin', DROPLET);
+                }
+                if (s.planet === 'mars' && !s.el.querySelector('.jp-racecar')) {
+                    s.el.insertAdjacentHTML('afterbegin', RACECAR);
                 }
                 if (s.planet === 'jupiter' && !s.el.querySelector('.jp-webb')) {
                     s.el.insertAdjacentHTML('afterbegin', WEBB);
