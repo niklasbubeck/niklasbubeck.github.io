@@ -58,11 +58,10 @@ html.journey .panel-card {
     color: var(--text-color);
 }
 
-/* The four tiles that hard-code `background: white` in styles.css (the dark-mode
-   rules already resolve var(--card-bg), so this covers the light mode) */
-html.journey .panel-card .highlight-item,
+/* The tiles that hard-code `background: white` in styles.css (the dark-mode
+   rules already resolve var(--card-bg), so this covers the light mode).
+   .highlight-item is not among them any more — it carries no card. */
 html.journey .panel-card .stat-item,
-html.journey .panel-card .coauthors-section,
 html.journey .panel-card .contact-form {
     background: var(--card-bg);
     border: 1px solid var(--border-soft);
@@ -365,6 +364,26 @@ html.journey-h .panel-card > .container {
 
 html.journey-h .panel-card .section-header {
     margin-bottom: 2.5rem;
+}
+
+/* About: with the highlight cards gone it is three notes and an intro, so it
+   only needs its leading tightened to clear one screen without scrolling */
+html.journey-h .about-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+}
+
+html.journey-h .about-highlights {
+    gap: 1.1rem;
+}
+
+html.journey-h .about-stats {
+    gap: 1.1rem;
+}
+
+html.journey-h .stat-item {
+    padding: 1.4rem 1rem;
 }
 
 /* The publications card is the tallest: a tighter header keeps its dots in view at 900px */

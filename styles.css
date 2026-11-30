@@ -1193,26 +1193,22 @@ section {
     gap: 1.5rem;
 }
 
+/* No card around these: they are three short notes, not three panels */
 .highlight-item {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
-    padding: 1.5rem;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.highlight-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .highlight-item i {
-    font-size: 1.5rem;
+    font-size: 1.15rem;
     color: var(--accent-primary);
-    min-width: 24px;
+    min-width: 20px;
+    margin-top: 0.2rem;
 }
 
 .highlight-item h4 {
@@ -1225,6 +1221,26 @@ section {
 .highlight-item p {
     color: var(--text-muted);
     font-size: 0.95rem;
+}
+
+/* Same sage-to-amber as the links in the paragraph above, rather than the
+   browser's blue. Static, where those animate: three gradient loops already
+   run up there and these need not add two more. */
+.highlight-item a {
+    color: var(--accent-secondary);
+    font-weight: 600;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: opacity 0.2s ease;
+}
+
+.highlight-item a:hover {
+    opacity: 0.75;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .about-stats {
@@ -3576,7 +3592,7 @@ body.dark-mode .coauthor-item a {
 
 /* Additional elements with white backgrounds */
 body.dark-mode .highlight-item {
-    background: var(--card-bg) !important;
+    background: transparent !important;
     color: var(--text-color) !important;
 }
 
@@ -4239,7 +4255,6 @@ body.dark-mode .rc-header-token { background: transparent; }
     border-bottom: 1px solid var(--border-color);
 }
 
-.highlight-item,
 .education-item,
 .awards-item,
 .timeline-item,
@@ -4256,7 +4271,6 @@ body.dark-mode .rc-header-token { background: transparent; }
     background: var(--bg-color);
 }
 
-.highlight-item:hover,
 .education-item:hover,
 .awards-item:hover,
 .timeline-item:hover,
