@@ -419,6 +419,14 @@ html.journey-h .research .panel-card {
     padding-top: 1.6rem;
 }
 
+/* ...and it sits centred in the screen below the navbar, not pinned under the sky band */
+html.journey-h .research .panel-card {
+    top: var(--nav-h);
+    bottom: 0;
+    height: fit-content;
+    margin: auto;
+}
+
 html.journey-h .research .panel-card > .container {
     padding-bottom: 1.6rem;
 }
@@ -945,9 +953,10 @@ html.journey-h .jp-mars .jp-body {
     --jp-r: max(var(--jp-reach), calc((100vw - var(--card-w)) / 2 - 0.6 * var(--jp-size)));
 }
 
-/* Jupiter: the giant rises from the bottom right, mostly below the fold */
+/* Jupiter: the giant rises from the bottom right, mostly below the fold;
+   on a short screen it sinks further, clear of the centred research text */
 html.journey-h .jp-jupiter .jp-body {
-    --jp-y: calc(100% - 0.62 * var(--jp-size));
+    --jp-y: calc(100% - 0.62 * var(--jp-size) + max(0px, (900px - 100vh) * 0.8));
     --jp-r: max(var(--jp-reach), calc((100vw - var(--card-w)) / 2 - 0.5 * var(--jp-size)));
 }
 

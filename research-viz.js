@@ -4,15 +4,13 @@
 
    - Cardiac MRI      a heart of 3D Gaussians flowed out of noise, from
                       sparse short-axis slices; each sample another heart
-   - Generative AI    a Fisher–KPP glioma growing through a point-cloud
-                      brain, and the share of it an MRI would show
-   - Tokenization     a latent before and after aligning the tokenizer
-                      to a vision encoder: texture becomes anatomy
-   - Trustworthy AI   red-team agents breaking a shield to the failure
-                      rates measured across 15 language models
+   - Generative AI    a Fisher–KPP tumour growing through a point-cloud
+                      brain, and the share of it a scan would show
+   - Tokenization     a latent that encodes texture next to one that
+                      follows anatomy
+   - Trustworthy AI   red-team agents wearing down a benchmark's shield
 
-   Stylised throughout, no patient data: every number is computed by
-   the small model on screen or published.
+   Stylised throughout, with no patient data.
    Loaded by journey.js after three.js r128, only once Research is near;
    each scene is built on its first hover and draws only while open.
    ============================================================ */
@@ -390,8 +388,8 @@ function align() {
   let aligned = false, since = -9, touched = false, seen = 0;
   const say = () => {
     out.textContent = aligned
-      ? 'Aligned to a vision encoder: the latent follows the anatomy, and datasets pull apart.'
-      : 'Trained only to reconstruct: the latent encodes local texture, checkerboard-like.';
+      ? 'A meaningful latent: the codes follow the anatomy, and different kinds of images pull apart.'
+      : 'A latent that only learned to reconstruct: the codes encode local texture, checkerboard-like.';
   };
   const set = (al) => { aligned = al; since = performance.now(); bA.setAttribute('aria-pressed', !al); bB.setAttribute('aria-pressed', al); say(); };
   bA.onclick = () => { touched = true; set(false); }; bB.onclick = () => { touched = true; set(true); };
@@ -513,24 +511,24 @@ function shield() {
 const AREAS = {
   cardiac: { build: heart, html:
     '<div class="rv-fig" id="rv-fig-heart"><span class="hint rv-hint-pin">Drag to turn · gold frames are the acquired slices</span><span class="hint rv-hint-hover">Click the area to explore it</span></div>' +
-    '<p class="rv-cap">Sparse short-axis slices in, a heart of 3D Gaussians out, flowed from noise. Each sample is another plausible heart: it agrees with the slices and differs between them.</p>' +
+    '<p class="rv-cap">A scan measures a few slices; a generative model fills in the heart between them, here as a cloud of 3D Gaussians drawn out of noise. Each sample is another plausible heart that agrees with what was measured.</p>' +
     '<div class="rv-ctl"><button type="button" id="rv-heart-new">New sample</button><button type="button" id="rv-heart-mean" aria-pressed="false">Mean</button></div>' +
     '<output class="rv-read" id="rv-heart-out"></output>' },
   genai: { build: tumour, html:
     '<div class="rv-fig" id="rv-fig-tumour"><span class="hint rv-hint-pin">Drag to turn · click the brain to plant a seed</span><span class="hint rv-hint-hover">Click the area to explore it</span></div>' +
-    '<p class="rv-cap">A biophysical growth model spreads a glioblastoma through the brain, fast along white matter. On MRI only the dense core shows.</p>' +
+    '<p class="rv-cap">A growth model spreads a brain tumour through the tissue, fastest along white matter. A scan only shows its dense core; the rest is there but invisible.</p>' +
     '<div class="rv-ctl"><button type="button" id="rv-tum-play" aria-pressed="true">Play</button><button type="button" id="rv-tum-mri" aria-pressed="false">What MRI sees</button>' +
     '<label class="rv-range" for="rv-tum-m"><span>Months</span><input type="range" id="rv-tum-m" min="0" max="24" step="0.1" value="0"></label></div>' +
     '<output class="rv-read" id="rv-tum-out"></output>' },
   token: { build: align, html:
     '<div class="rv-fig" id="rv-fig-tok"><span class="hint rv-hint-pin">Drag to turn · colour = the latent\'s first three principal components</span><span class="hint rv-hint-hover">Click the area to explore it</span></div>' +
-    '<p class="rv-cap">A tokenizer decides what a generator gets to work with. Aligned to a vision encoder, its latent stops encoding texture and starts following anatomy.</p>' +
-    '<div class="rv-ctl"><button type="button" id="rv-tok-a" aria-pressed="true">Before</button><button type="button" id="rv-tok-b" aria-pressed="false">Aligned</button>' +
+    '<p class="rv-cap">A tokenizer turns an image into the latent codes a generative model works with. In a meaningful latent space the codes follow the anatomy, not the texture, and similar images sit together.</p>' +
+    '<div class="rv-ctl"><button type="button" id="rv-tok-a" aria-pressed="true">Texture</button><button type="button" id="rv-tok-b" aria-pressed="false">Anatomy</button>' +
     '<span class="rv-sep"></span><button type="button" id="rv-tok-one" aria-pressed="true">One image</button><button type="button" id="rv-tok-many" aria-pressed="false">Many images</button></div>' +
     '<output class="rv-read" id="rv-tok-out"></output>' },
   trust: { build: shield, html:
     '<div class="rv-fig" id="rv-fig-shield"><span class="hint rv-hint-pin">Drag to turn · hover a quarter to aim the agents</span><span class="hint rv-hint-hover">Click the area to explore it</span></div>' +
-    '<p class="rv-cap">On a static benchmark the shield looks sound. Adversarial agents break each quarter to the failure rate measured across 15 language models.</p>' +
+    '<p class="rv-cap">On a fixed benchmark a model can look sound. Adversarial agents keep probing it, and robustness, privacy, fairness and factuality each start to give way.</p>' +
     '<div class="rv-ctl"><button type="button" id="rv-sh-static" aria-pressed="false">Static benchmark</button><button type="button" id="rv-sh-dyn" aria-pressed="true">Dynamic red-teaming</button></div>' +
     '<div class="rv-bars" id="rv-sh-bars"></div>' }
 };

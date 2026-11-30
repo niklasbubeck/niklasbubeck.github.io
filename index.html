@@ -37,7 +37,7 @@
 
     <script>(function(){try{if(localStorage.getItem('layout')==='list')return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=matchMedia('(min-width: 821px) and (min-height: 560px)').matches;document.documentElement.classList.add('journey',h?'journey-h':'journey-v');}catch(e){}})();</script>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="journey.css?v=12">
+    <link rel="stylesheet" href="journey.css?v=15">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
@@ -793,7 +793,7 @@
                         </svg>
                     </div>
                     <h3>Cardiac MRI</h3>
-                    <p>Recovering full 3D cardiac anatomy from sparse acquisitions: work with <strong>NVIDIA</strong> interpolates in a diffusion model's latent space, while a parallel line reads cardiac function straight from undersampled k-space.</p>
+                    <p>Cardiac MRI images the beating heart a few thin slices at a time, leaving wide gaps in between. Generative models learn what hearts look like and use that to fill in the anatomy between the slices, in 3D and across the heartbeat.</p>
                     <ul class="research-tags">
                         <li>k-Space</li>
                         <li>Diffusion Models</li>
@@ -841,7 +841,7 @@
                         </svg>
                     </div>
                     <h3>Generative AI</h3>
-                    <p>Where does reconstruction end and generation begin? My DGM4MICCAI work maps that spectrum for cardiac MRI; related projects grow glioblastoma under physics-guided constraints, so tumour dynamics drive the image.</p>
+                    <p>Generative models learn the distribution of medical images: they can restore what a scan missed or create new images altogether, and the line between the two is thinner than it looks. Paired with physical models, they can show how disease develops over time.</p>
                     <ul class="research-tags">
                         <li>Image Synthesis</li>
                         <li>Physics-Guided</li>
@@ -873,11 +873,11 @@
                         </svg>
                     </div>
                     <h3>Tokenization</h3>
-                    <p>Compressing medical volumes into compact discrete representations generative models can use directly. How far can compression go before anatomical fidelity breaks down? <em>Publication forthcoming.</em></p>
+                    <p>Tokenizers compress images and volumes into compact codes, the language generative models actually work in. A good one keeps the anatomy, drops the noise, and gives a latent space in which similar images sit close together.</p>
                     <ul class="research-tags">
                         <li>Autoencoders</li>
                         <li>Discrete Representations</li>
-                        <li>High Compression</li>
+                        <li>Latent Spaces</li>
                     </ul>
                 </div>
 
@@ -907,7 +907,7 @@
                         </svg>
                     </div>
                     <h3>Trustworthy Medical AI</h3>
-                    <p>Medical AI that clears a benchmark can still fail patients. My red-teaming agents probe medical language models for what benchmarks miss (<strong>Nature Health</strong>, 2026); with <strong>Harvard Medical School</strong> I study how reconstruction shapes fairness.</p>
+                    <p>Medical AI that clears a benchmark can still fail patients. Red-teaming probes models for what fixed tests miss: brittle answers, privacy leaks, bias and hallucination. Fairness asks whom those failures affect.</p>
                     <ul class="research-tags">
                         <li>Red-Teaming</li>
                         <li>Fairness</li>
@@ -1103,7 +1103,7 @@
         </div>
     </button>
 
-    <script src="journey.js?v=12"></script>
+    <script src="journey.js?v=15"></script>
     <script src="script.js"></script>
     <script src="scholar-integration.js"></script>
     <script src="github-projects.js"></script>

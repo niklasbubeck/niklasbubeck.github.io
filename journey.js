@@ -808,7 +808,7 @@
     var STOP_POSES = [
         null,                             /* Earth: parked (measured) */
         { x: 0.573, y: 0.774, a: 65 },    /* Mars */
-        { x: 0.787, y: 0.666, a: 65 },    /* Jupiter */
+        { x: 0.9, y: 0.72, a: 65 },       /* Jupiter: right of the research text, which sits centred now */
         { x: 0.879, y: 0.467, a: 65 },    /* Saturn */
         { x: 0.811, y: 0.261, a: 65 },    /* Uranus */
         { x: 0.611, y: 0.134, a: 65 },    /* Neptune */
