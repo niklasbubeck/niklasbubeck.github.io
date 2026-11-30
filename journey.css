@@ -419,8 +419,13 @@ html.journey-h .research .panel-card {
     padding-top: 1.6rem;
 }
 
-/* ...and it sits centred in the screen below the navbar, not pinned under the sky band */
-html.journey-h .research .panel-card {
+/* Every content stop sits centred in the screen below the navbar, not
+   pinned under the sky band */
+html.journey-h .about .panel-card,
+html.journey-h .research .panel-card,
+html.journey-h .publications .panel-card,
+html.journey-h .github-projects .panel-card,
+html.journey-h .contact .panel-card {
     top: var(--nav-h);
     bottom: 0;
     height: fit-content;

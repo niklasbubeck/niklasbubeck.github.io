@@ -807,11 +807,11 @@
        nose follows the path. */
     var STOP_POSES = [
         null,                             /* Earth: parked (measured) */
-        { x: 0.573, y: 0.774, a: 65 },    /* Mars */
+        { x: 0.64, y: 0.88, a: 65 },      /* Mars: below the About text, clear of the last note */
         { x: 0.9, y: 0.72, a: 65 },       /* Jupiter: right of the research text, which sits centred now */
         { x: 0.879, y: 0.467, a: 65 },    /* Saturn */
         { x: 0.811, y: 0.261, a: 65 },    /* Uranus */
-        { x: 0.611, y: 0.134, a: 65 },    /* Neptune */
+        { x: 0.72, y: 0.17, a: 65 },      /* Neptune: between the Contact title and the planet */
         { x: 0.364, y: 0.142, a: 65 }     /* Beyond */
     ];
     var V_TOP = 0.18;             /* vh (vertical journey) */
