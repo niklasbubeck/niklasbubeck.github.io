@@ -355,9 +355,13 @@ html.journey-h .panel-card {
     max-height: calc(100% - var(--nav-h) - var(--sky-band) - var(--card-gap-b));
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
+    scrollbar-width: none; /* no bar: when a stop does run long, the fade and chevron below say so */
     z-index: 2;
     padding: 2.5rem 2rem 0; /* bottom padding lives on .container so the sticky hint reaches the box's edge */
+}
+
+html.journey-h .panel-card::-webkit-scrollbar {
+    display: none;
 }
 
 /* A stop taller than the screen scrolls in place; with no card edge to stop
@@ -429,7 +433,109 @@ html.journey-h .contact .panel-card {
     top: var(--nav-h);
     bottom: 0;
     height: fit-content;
+    max-height: calc(100% - var(--nav-h) - 24px);
     margin: auto;
+    padding-top: 1.5rem;
+}
+
+html.journey-h .about .panel-card > .container,
+html.journey-h .publications .panel-card > .container,
+html.journey-h .github-projects .panel-card > .container,
+html.journey-h .contact .panel-card > .container {
+    padding-bottom: 1.5rem;
+}
+
+/* With the frames gone, the carousels and the form only need room for what
+   is in them: slimmer slide padding, a smaller page preview, no form tile
+   padding, and a summary held to three lines */
+html.journey-h .section-subtitle {
+    max-width: 720px; /* the projects line fits on one row */
+}
+
+html.journey-h .publication-slide,
+html.journey-h .github-project-slide {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+}
+
+html.journey-h .publication-slide {
+    grid-template-columns: minmax(150px, 240px) 1fr;
+}
+
+html.journey-h .github-project-slide {
+    grid-template-columns: 1fr minmax(150px, 240px);
+}
+
+html.journey-h .publication-slide-tldr:not(.publication-slide-tldr-empty) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+html.journey-h .contact-form {
+    padding: 0.25rem 0 0;
+}
+
+html.journey-h .form-group {
+    margin-bottom: 1.1rem;
+}
+
+html.journey-h .form-group textarea {
+    min-height: 0;
+    height: 7.5rem;
+}
+
+/* Laptop screens (1920x1080 at 125-150% is ~650-780px of page): smaller
+   previews and titles, a two-line summary, and tighter headers */
+@media (max-height: 820px) {
+    html.journey-h .about .section-header,
+    html.journey-h .github-projects .section-header,
+    html.journey-h .contact .section-header {
+        margin-bottom: 1.75rem;
+    }
+
+    html.journey-h .publication-slide {
+        grid-template-columns: minmax(140px, 200px) 1fr;
+    }
+
+    html.journey-h .github-project-slide {
+        grid-template-columns: 1fr minmax(140px, 200px);
+    }
+
+    html.journey-h .about .section-title,
+    html.journey-h .publications .section-title,
+    html.journey-h .github-projects .section-title,
+    html.journey-h .contact .section-title {
+        font-size: 2rem; /* the size Research already uses */
+    }
+
+    html.journey-h .publication-slide-content {
+        gap: 0.55rem;
+    }
+
+    html.journey-h .publication-slide-title {
+        font-size: 1.3rem;
+    }
+
+    html.journey-h .publication-slide-footer {
+        padding-top: 0.6rem;
+    }
+
+    html.journey-h .publication-slide-tldr {
+        font-size: 0.95rem;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    html.journey-h .form-group input {
+        padding: 0.8rem 1rem;
+    }
+
+    html.journey-h .form-group textarea {
+        height: 6.25rem;
+    }
 }
 
 html.journey-h .research .panel-card > .container {
@@ -498,8 +604,7 @@ html.journey-h .research-card .research-tags {
     font-size: 0.78rem;
 }
 
-/* Short screens: a shallower sky band and no section subtitle buy the
-   research grid the last ~60px it needs to stay on one screen */
+/* Short screens: a shallower sky band (it still sets the default planet height and the rocket's bob) */
 @media (max-height: 820px) {
     html.journey-h {
         --sky-band: clamp(72px, 10vh, 100px);
@@ -507,12 +612,31 @@ html.journey-h .research-card .research-tags {
     }
 }
 
-@media (max-height: 760px) {
-    html.journey-h .research .section-subtitle {
+/* Below ~720px of page (1366x768 laptops, 150% scaling) the subtitles go and
+   the publication preview shrinks once more */
+@media (max-height: 720px) {
+    html.journey-h .research .section-subtitle,
+    html.journey-h .about .section-subtitle,
+    html.journey-h .publications .section-subtitle,
+    html.journey-h .github-projects .section-subtitle,
+    html.journey-h .contact .section-subtitle {
         display: none;
     }
 
-    html.journey-h .research .section-title {
+    /* the publication slide is the tallest thing on any stop */
+    html.journey-h .publication-slide {
+        grid-template-columns: minmax(130px, 180px) 1fr;
+    }
+
+    html.journey-h .publication-slide-authors {
+        font-size: 0.9rem;
+    }
+
+    html.journey-h .about .section-title,
+    html.journey-h .research .section-title,
+    html.journey-h .publications .section-title,
+    html.journey-h .github-projects .section-title,
+    html.journey-h .contact .section-title {
         font-size: 1.85rem;
     }
 }
