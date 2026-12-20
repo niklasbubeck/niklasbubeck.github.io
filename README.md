@@ -57,6 +57,7 @@ A dynamic, responsive personal portfolio website for academic researchers, featu
 
 ### Styling Customization
 - Colors and themes can be modified in `styles.css`
+- The phone and tablet layout lives in `mobile.css` (loaded last; a desktop window matches none of it)
 - Hero section animations can be adjusted
 - Responsive breakpoints can be customized
 

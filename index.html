@@ -34,10 +34,14 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="mask-icon" href="assets/favicon.svg" color="#3E4A3A">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1A1815" media="(prefers-color-scheme: dark)">
 
-    <script>(function(){try{if(localStorage.getItem('layout')==='list')return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=matchMedia('(min-width: 821px) and (min-height: 560px)').matches;document.documentElement.classList.add('journey',h?'journey-h':'journey-v');}catch(e){}})();</script>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="journey.css?v=25">
+    <script>(function(){try{if(localStorage.getItem('layout')==='list')return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=matchMedia('(min-width: 821px) and (min-height: 560px)').matches&&!matchMedia('(pointer: coarse) and (orientation: portrait), (pointer: coarse) and (max-width: 1023px)').matches;document.documentElement.classList.add('journey',h?'journey-h':'journey-v');}catch(e){}})();</script>
+    <link rel="stylesheet" href="styles.css?v=27">
+    <link rel="stylesheet" href="journey.css?v=27">
+    <link rel="stylesheet" href="mobile.css?v=27">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
@@ -629,11 +633,11 @@
                     <i class="fas fa-moon"></i>
                 </button>
             </div>
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -681,7 +685,7 @@
                 </div>
                 <div class="hero-image">
                     <div class="profile-container">
-                        <img src="./assets/profile_picture.jpg" alt="Niklas Bubeck — PhD candidate at Technical University of Munich" class="profile-img" width="300" height="300">
+                        <img src="./assets/profile_picture.jpg" srcset="./assets/profile_picture-400.jpg 400w, ./assets/profile_picture-640.jpg 640w, ./assets/profile_picture.jpg 1000w" sizes="(max-width: 480px) 200px, (max-width: 768px) 250px, 300px" alt="Niklas Bubeck — PhD candidate at Technical University of Munich" class="profile-img" width="300" height="300">
                         <div class="profile-decoration">
                             <div class="planet planet-outer"></div>
                         </div>
@@ -1006,21 +1010,10 @@
     </section>
     </main>
 
-    <!-- Back to top button -->
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
-        <div class="mini-rocket">
-            <div class="mini-rocket-body"></div>
-            <div class="mini-rocket-window"></div>
-            <div class="mini-rocket-fin-left"></div>
-            <div class="mini-rocket-fin-right"></div>
-            <div class="mini-rocket-exhaust"></div>
-        </div>
-    </button>
-
-    <script src="journey.js?v=25"></script>
-    <script src="script.js"></script>
-    <script src="scholar-integration.js"></script>
-    <script src="github-projects.js"></script>
+    <script src="journey.js?v=27"></script>
+    <script src="script.js?v=27"></script>
+    <script src="scholar-integration.js?v=27"></script>
+    <script src="github-projects.js?v=27"></script>
 </body>
 </html>
 

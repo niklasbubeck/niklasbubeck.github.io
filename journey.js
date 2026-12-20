@@ -11,6 +11,11 @@
     var NAV_H = 70;
     var SETTLE_MS = 180;
     var JOURNEY_MQ = '(min-width: 821px) and (min-height: 560px)';
+    /* ...but not a touch screen held upright, nor one narrower than 1024px:
+       tablets in portrait get the top-to-bottom journey, where the desktop
+       layout was squeezed into their width. Same test as the inline script
+       in index.html's head. */
+    var TOUCH_V_MQ = '(pointer: coarse) and (orientation: portrait), (pointer: coarse) and (max-width: 1023px)';
     var REDUCED_MQ = '(prefers-reduced-motion: reduce)';
     /* threshold 40: a Firefox pixel-mode notch is ~48-57px; trackpad tails stay
        below it. `lock` is only long enough to stop one notch firing twice — a
@@ -52,11 +57,11 @@
     if (!stops.length) { return; }
 
     var navbar = document.getElementById('navbar');
-    var backToTop = document.getElementById('back-to-top');
     var sky = null; /* injected backdrop; carries the per-frame --journey-p/--journey-v */
     var cue = document.querySelector('.hero .scroll-indicator');
     var cueHtml = cue ? cue.innerHTML : '';
     var mqJourney = window.matchMedia(JOURNEY_MQ);
+    var mqTouchV = window.matchMedia(TOUCH_V_MQ);
     var mqReduced = window.matchMedia(REDUCED_MQ);
 
     var arrivedIndex = -1;
@@ -375,7 +380,6 @@
         journey.index = i;
         if (mode === 'h') {
             if (navbar) { navbar.classList.toggle('scrolled', i > 0); }
-            if (backToTop) { backToTop.classList.toggle('visible', i >= 1); }
         }
     }
 
@@ -579,7 +583,10 @@
         if (now < lockUntil) { e.preventDefault(); return; }
         var card = stops[journey.index].card;
         if (!horizontal && canScroll(card, d)) {
-            if (!card.contains(e.target)) {
+            /* outside the card the wheel has nothing to scroll; over a carousel a
+               slanted trackpad scroll would be taken by the carousel, which only
+               scrolls sideways, and the card would stand still */
+            if (!card.contains(e.target) || (e.deltaX && closest(e.target, CAROUSELS))) {
                 e.preventDefault();
                 card.scrollBy({ top: d });
             }
@@ -694,7 +701,7 @@
 
     function onMediaChange() {
         if (!journey.active) { return; }
-        var next = mqJourney.matches ? 'h' : 'v';
+        var next = mqJourney.matches && !mqTouchV.matches ? 'h' : 'v';
         if (next !== mode) { setMode(next); }
     }
 
@@ -753,6 +760,7 @@
         }
     });
     listen(mqJourney, onMediaChange);
+    listen(mqTouchV, onMediaChange);
     listen(mqReduced, onReducedChange);
     for (var k = 0; k < stops.length; k++) {
         if (stops[k].card) {
@@ -781,8 +789,8 @@
 /* ============================================================
    Planet Journey — rocket module: the pilot rocket that hovers beside
    the hero Earth, lifts off into the sky band and cruises to Neptune
-   (h), or flies down the right edge (v); plus the "Return to Earth"
-   back-to-top label. Reads window.journey and its events only.
+   (h), or flies down the right edge (v). It is the page's only rocket
+   outside the hero. Reads window.journey and its events only.
    ============================================================ */
 (function () {
     'use strict';
@@ -815,7 +823,7 @@
         { x: 0.364, y: 0.142, a: 65 }     /* Beyond */
     ];
     var V_TOP = 0.18;             /* vh (vertical journey) */
-    var V_BOTTOM = 0.62;          /* vh — ends beside the Beyond card, clear of the back-to-top button */
+    var V_BOTTOM = 0.62;          /* vh — ends beside the Beyond card */
     var V_HIDDEN_P = 0.03;        /* v: the pilot only appears once the hero starts to scroll */
     var MAX_V = 60;               /* px/frame that counts as full thrust (same scale as --journey-v) */
     var IDLE_FLAME = 44;          /* px of exhaust below the body at zero thrust */
@@ -835,8 +843,6 @@
                     '.social-links > *, .hero-image, .space-motto, .scroll-indicator';
 
     var hero = journey.stops[0] ? journey.stops[0].el : null;
-    var backToTop = document.getElementById('back-to-top');
-    var backLabel = backToTop ? backToTop.getAttribute('aria-label') : null;
     var mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var pilot = build();
     var geo = { dirty: true, vw: 0, vh: 0, laneY: 0, stand: null };
@@ -1154,17 +1160,6 @@
         if (sign) { sign.classList.remove('is-shown'); }
     }
 
-    function applyLabel(mode) {
-        if (!backToTop) { return; }
-        if (mode === 'h') {
-            backToTop.setAttribute('aria-label', 'Return to Earth');
-        } else if (backLabel !== null) {
-            backToTop.setAttribute('aria-label', backLabel);
-        } else {
-            backToTop.removeAttribute('aria-label');
-        }
-    }
-
     function replace() {
         if (!journey.active) { return; }
         geo.dirty = true;
@@ -1182,7 +1177,6 @@
     }
 
     function onModeChange(e) {
-        applyLabel(e.detail.mode);
         replace();
     }
 
@@ -1199,7 +1193,6 @@
         if (mqReduced.matches) {
             clearTimeout(dockTimer);
             clearTimeout(launchTimer);
-            applyLabel(null);
         }
     }
 
@@ -1207,7 +1200,6 @@
     lastP = journey.progress();
     setThrust(0);
     place(lastP, journey.mode);
-    applyLabel(journey.mode);
     document.body.appendChild(pilot);
 
     document.addEventListener('journey:progress', onProgress);

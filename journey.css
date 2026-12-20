@@ -765,8 +765,7 @@ html.journey .research-thumb {
     .space-earth::before,
     .space-earth::after,
     .shooting-star,
-    .scroll-indicator,
-    .mini-rocket-exhaust {
+    .scroll-indicator {
         animation: none;
     }
 
@@ -1002,15 +1001,6 @@ html.journey .jr-fumes li:nth-child(5) { width: 14px; height: 14px; left: 34px; 
     0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
     12% { opacity: 0.9; }
     100% { transform: translate(var(--jr-dx, 0px), var(--jr-dy, 40px)) scale(1.4); opacity: 0; }
-}
-
-/* ------------------------------------------------------------
-   No back-to-top in the horizontal journey: the navbar's Home link
-   already flies you back, and a second rocket competed with the pilot.
-   The vertical journey keeps the button as it is on the plain page.
-   ------------------------------------------------------------ */
-html.journey-h #back-to-top {
-    display: none;
 }
 
 

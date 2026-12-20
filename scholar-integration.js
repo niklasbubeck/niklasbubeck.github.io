@@ -369,14 +369,14 @@ class ScholarIntegration {
         slide.innerHTML = `
             <div class="publication-slide-figure" data-slide-figure>
                 <div class="publication-slide-figure-placeholder">
-                    <span class="publication-slide-venue-acronym">${this.escapeHtml(venueAcronym)}</span>
+                    <span class="publication-slide-venue-acronym${venueAcronym.length > 4 ? ' is-long' : ''}">${this.escapeHtml(venueAcronym)}</span>
                     ${pub.year ? `<span class="publication-slide-figure-year">${pub.year}</span>` : ''}
                 </div>
             </div>
             <div class="publication-slide-content">
                 <p class="publication-slide-meta">${this.escapeHtml(venueLine)}</p>
                 <h3 class="publication-slide-title">${this.escapeHtml(pub.title || 'Untitled')}</h3>
-                <p class="publication-slide-authors">${this.highlightAuthorName(pub.authors || '')}</p>
+                <p class="publication-slide-authors">${this.authorsHtml(pub.authors || '')}</p>
                 <p class="publication-slide-tldr" data-slide-tldr>
                     <span class="publication-slide-tldr-loading">Loading summary…</span>
                 </p>
@@ -417,10 +417,53 @@ class ScholarIntegration {
             const clamped = Math.max(0, Math.min(total - 1, i));
             viewport.scrollTo({ left: clamped * slideWidth(), behavior: 'smooth' });
         };
-        const updateUI = () => {
+        // The dots and arrows follow the scroll after a short pause. The frame
+        // is refitted only when the scroll has really ended (a pause in the
+        // middle of a drag is not the end), where the browser can tell us.
+        const hasScrollEnd = 'onscrollend' in window;
+        let scrollEndTimer;
+        const settle = () => {
+            clearTimeout(scrollEndTimer);
+            scrollEndTimer = setTimeout(() => updateUI(!hasScrollEnd), 80);
+        };
+        // a finger has lifted: refit, unless the carousel is still gliding
+        // (its scroll events take the timer over again)
+        const lifted = () => {
+            clearTimeout(scrollEndTimer);
+            scrollEndTimer = setTimeout(() => updateUI(), 80);
+        };
+        // see carouselGuard in script.js
+        const guard = window.carouselGuard ? window.carouselGuard(viewport, lifted) : null;
+
+        // One-column layout (phones): the frame takes the height of the slide
+        // on show, so a short entry does not sit above a hole left by the
+        // longest one. Wider layouts keep the shared height.
+        const oneColumn = window.matchMedia('(max-width: 820px), (max-height: 560px) and (orientation: landscape)');
+        const fitHeight = () => {
+            // not under a dragging finger: the browser would snap the drag back
+            if (guard && guard.touching()) return;
+            const slide = viewport.children[currentIndex()];
+            if (!oneColumn.matches || !slide || !slide.classList.contains('publication-slide')) {
+                viewport.style.height = '';
+                return;
+            }
+            viewport.style.height = (slide.offsetHeight + viewport.offsetHeight - viewport.clientHeight) + 'px';
+        };
+        if (this._slideSizes) this._slideSizes.disconnect();
+        if (window.ResizeObserver) {
+            // summaries arrive later and change a slide's height
+            this._slideSizes = new ResizeObserver(fitHeight);
+            Array.from(viewport.children).forEach(slide => this._slideSizes.observe(slide));
+        }
+
+        const updateUI = (refit = true) => {
             const i = currentIndex();
-            prev.disabled = i <= 0;
-            next.disabled = i >= total - 1;
+            if (refit) fitHeight();
+            // the arrows are swapped for fresh copies below, so look them up live
+            const prevBtn = carousel.querySelector('.publications-carousel-prev');
+            const nextBtn = carousel.querySelector('.publications-carousel-next');
+            if (prevBtn) prevBtn.disabled = i <= 0;
+            if (nextBtn) nextBtn.disabled = i >= total - 1;
             if (counter) counter.textContent = `${i + 1} / ${total}`;
             dotsContainer.querySelectorAll('.publications-carousel-dot').forEach((btn, idx) => {
                 const active = idx === i;
@@ -446,13 +489,9 @@ class ScholarIntegration {
         newPrev.addEventListener('click', () => goTo(currentIndex() - 1));
         newNext.addEventListener('click', () => goTo(currentIndex() + 1));
 
-        let scrollEndTimer;
-        viewport.addEventListener('scroll', () => {
-            clearTimeout(scrollEndTimer);
-            scrollEndTimer = setTimeout(updateUI, 80);
-        });
-        if ('onscrollend' in window) {
-            viewport.addEventListener('scrollend', updateUI);
+        viewport.addEventListener('scroll', settle);
+        if (hasScrollEnd) {
+            viewport.addEventListener('scrollend', () => updateUI());
         }
 
         let resizeTimer;
@@ -495,14 +534,23 @@ class ScholarIntegration {
             }
         })();
 
-        const pdfQueue = (async () => {
+        const buildPreviews = async () => {
             for (let i = 0; i < publications.length; i++) {
                 const pub = publications[i];
                 const slide = slides[i];
-                if (!slide) continue;
+                if (!slide || !slide.isConnected) continue;
                 await this.renderPdfThumbnail(pub, slide).catch(() => {});
             }
-        })();
+        };
+        // No embedded PDFs on phones and touch screens (script.js, livePreviews):
+        // the venue tile stays. A window that later becomes a desktop one gets them then.
+        const previews = window.livePreviews;
+        let pdfQueue = Promise.resolve();
+        if (!previews || previews.on()) {
+            pdfQueue = buildPreviews();
+        } else {
+            previews.whenOn(buildPreviews);
+        }
 
         await Promise.all([s2Queue, pdfQueue]);
     }
@@ -510,21 +558,30 @@ class ScholarIntegration {
     async _loadSlideTldr(pub, slide) {
         const tldrEl = slide.querySelector('[data-slide-tldr]');
         if (!tldrEl) return;
+        let details = null;
         try {
-            const details = await this.fetchPaperDetails(pub.paperId);
-            if (details.tldr) {
-                tldrEl.textContent = details.tldr;
-            } else if (details.abstract) {
-                const trimmed = details.abstract.length > 360
-                    ? details.abstract.slice(0, 357).trimEnd() + '…'
-                    : details.abstract;
-                tldrEl.textContent = trimmed;
-            } else {
-                tldrEl.textContent = '';
-                tldrEl.classList.add('publication-slide-tldr-empty');
-            }
+            details = await this.fetchPaperDetails(pub.paperId);
         } catch (e) {
+            details = null;
+        }
+        // The text changes the slide's height. Inside a carousel that is being
+        // swiped, that makes the browser jump back to the slide the swipe
+        // started on, so wait until it rests (carouselGuard, script.js).
+        const viewport = slide.closest('.publications-viewport');
+        const guard = viewport && viewport._carouselGuard;
+        if (guard) await guard.whenAtRest();
+        if (!details) {
             tldrEl.textContent = '';
+        } else if (details.tldr) {
+            tldrEl.textContent = details.tldr;
+        } else if (details.abstract) {
+            const trimmed = details.abstract.length > 360
+                ? details.abstract.slice(0, 357).trimEnd() + '…'
+                : details.abstract;
+            tldrEl.textContent = trimmed;
+        } else {
+            tldrEl.textContent = '';
+            tldrEl.classList.add('publication-slide-tldr-empty');
         }
     }
 
@@ -555,7 +612,7 @@ class ScholarIntegration {
         const pdfUrl = this.pdfUrlFor(pub);
         if (!pdfUrl) return;
         const figEl = slide.querySelector('[data-slide-figure]');
-        if (!figEl) return;
+        if (!figEl || figEl.querySelector('.publication-slide-figure-pdf-wrap')) return;
 
         const iframe = document.createElement('iframe');
         iframe.src = `${pdfUrl}#view=FitH&toolbar=0&navpanes=0&scrollbar=0&page=1`;
@@ -587,6 +644,25 @@ class ScholarIntegration {
         }[c]));
     }
     escapeAttr(s) { return this.escapeHtml(s); }
+
+    // The byline as HTML. A long one also gets a short form (first three
+    // authors, Niklas, the last author) that mobile.css shows on phones, where
+    // twenty names would fill half the screen; the full list stays in the page.
+    authorsHtml(authors) {
+        const full = this.highlightAuthorName(this.escapeHtml(authors));
+        const names = authors.split(/\s*,\s*/).filter(Boolean);
+        if (names.length <= 6) return full;
+        const last = names.length - 1;
+        const me = names.findIndex(n => /\b(Niklas|N\.?)\s+Bubeck\b/i.test(n));
+        const keep = [...new Set([0, 1, 2, me, last])].filter(i => i >= 0).sort((a, b) => a - b);
+        const parts = [];
+        keep.forEach((idx, k) => {
+            if (k > 0 && idx - keep[k - 1] > 1) parts.push('…');
+            parts.push(names[idx]);
+        });
+        const short = this.highlightAuthorName(this.escapeHtml(parts.join(', ')));
+        return `<span class="pub-authors-full">${full}</span><span class="pub-authors-short">${short}</span>`;
+    }
 
     // Highlight author name in publication
     highlightAuthorName(authors) {

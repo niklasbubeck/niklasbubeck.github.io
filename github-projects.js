@@ -163,12 +163,10 @@
 <article class="github-project-slide" role="group" aria-roledescription="slide" aria-label="${escapeHtml(label)}">
     <div class="github-project-slide-figure">
         <div class="github-project-slide-figure-placeholder">
-            <span class="github-project-slide-name-acronym">${escapeHtml(repoAcronym(p.name))}</span>
+            <span class="github-project-slide-name-acronym${repoAcronym(p.name).length > 4 ? ' is-long' : ''}">${escapeHtml(repoAcronym(p.name))}</span>
             ${pushedDate ? `<span class="github-project-slide-figure-year">${pushedDate.getFullYear()}</span>` : ''}
         </div>
-        <div class="github-project-slide-iframe-wrap">
-            <iframe class="github-project-slide-iframe" src="${escapeHtml(p.siteUrl)}" loading="lazy" title="${escapeHtml(p.title)} preview" aria-hidden="true"></iframe>
-        </div>
+        ${previewsOn() ? previewHtml(p) : ''}
     </div>
     <div class="github-project-slide-content">
         ${meta ? `<p class="github-project-slide-meta">${escapeHtml(meta)}</p>` : ''}
@@ -191,6 +189,32 @@
         </div>
     </div>
 </article>`;
+    }
+
+    /* The live preview of a project's site. Phones and touch screens do not
+       load it (script.js, livePreviews): the tile with the repo's initials
+       stays, and five embedded sites are not fetched over mobile data. */
+    function previewsOn() {
+        return !window.livePreviews || window.livePreviews.on();
+    }
+
+    function previewHtml(p) {
+        return `<div class="github-project-slide-iframe-wrap">
+            <iframe class="github-project-slide-iframe" src="${escapeHtml(p.siteUrl)}" loading="lazy" title="${escapeHtml(p.title)} preview" aria-hidden="true"></iframe>
+        </div>`;
+    }
+
+    /* a window that becomes a desktop one after the slides were built */
+    function addPreviewsLater(root, projects) {
+        if (previewsOn() || !window.livePreviews) return;
+        window.livePreviews.whenOn(() => {
+            const figures = root.querySelectorAll('.github-project-slide-figure');
+            figures.forEach((fig, i) => {
+                if (projects[i] && !fig.querySelector('.github-project-slide-iframe-wrap')) {
+                    fig.insertAdjacentHTML('beforeend', previewHtml(projects[i]));
+                }
+            });
+        });
     }
 
     function buildCarouselHtml(projects) {
@@ -251,8 +275,45 @@
             });
         }
 
-        function updateUI() {
+        /* The dots and arrows follow the scroll after a short pause. The frame
+           is refitted only when the scroll has really ended (a pause in the
+           middle of a drag is not the end), where the browser can tell us. */
+        const hasScrollEnd = 'onscrollend' in window;
+        let scrollEndTimer;
+        function settle() {
+            clearTimeout(scrollEndTimer);
+            scrollEndTimer = setTimeout(() => updateUI(!hasScrollEnd), 80);
+        }
+        /* a finger has lifted: refit, unless the carousel is still gliding
+           (its scroll events take the timer over again) */
+        function lifted() {
+            clearTimeout(scrollEndTimer);
+            scrollEndTimer = setTimeout(() => updateUI(), 80);
+        }
+        /* see carouselGuard in script.js */
+        const guard = window.carouselGuard ? window.carouselGuard(viewport, lifted) : null;
+
+        /* One-column layout (phones): the frame takes the height of the slide
+           on show; wider layouts keep the shared height. */
+        const oneColumn = window.matchMedia('(max-width: 820px), (max-height: 560px) and (orientation: landscape)');
+        function fitHeight() {
+            /* not under a dragging finger: the browser would snap the drag back */
+            if (guard && guard.touching()) return;
+            const slide = slides[currentIndex()];
+            if (!oneColumn.matches || !slide) {
+                viewport.style.height = '';
+                return;
+            }
+            viewport.style.height = (slide.offsetHeight + viewport.offsetHeight - viewport.clientHeight) + 'px';
+        }
+        if (window.ResizeObserver) {
+            const sizes = new ResizeObserver(fitHeight);
+            slides.forEach((slide) => sizes.observe(slide));
+        }
+
+        function updateUI(refit = true) {
             const i = currentIndex();
+            if (refit) fitHeight();
             prev.disabled = i <= 0;
             next.disabled = i >= n - 1;
             counter.textContent = `${i + 1} / ${n}`;
@@ -277,14 +338,10 @@
         prev.addEventListener('click', () => goTo(currentIndex() - 1));
         next.addEventListener('click', () => goTo(currentIndex() + 1));
 
-        let scrollEndTimer;
-        viewport.addEventListener('scroll', () => {
-            clearTimeout(scrollEndTimer);
-            scrollEndTimer = setTimeout(updateUI, 80);
-        });
+        viewport.addEventListener('scroll', settle);
 
-        if ('onscrollend' in window) {
-            viewport.addEventListener('scrollend', updateUI);
+        if (hasScrollEnd) {
+            viewport.addEventListener('scrollend', () => updateUI());
         }
 
         let resizeTimer;
@@ -326,6 +383,7 @@
         root.innerHTML = buildCarouselHtml(projects);
         const carousel = root.querySelector('.github-projects-carousel');
         if (carousel) initCarousel(carousel);
+        addPreviewsLater(root, projects);
     }
 
     async function init() {
