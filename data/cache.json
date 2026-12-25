@@ -1,0 +1,129 @@
+{
+ "papers": {
+  "2507.19186": {
+   "abstract": "In medical imaging, generative models are increasingly relied upon for two distinct but equally critical tasks: reconstruction, where the goal is to restore medical imaging (usually inverse problems like inpainting or superresolution), and generation, where synthetic data is created to augment datasets or carry out counterfactual analysis. Despite shared architecture and learning frameworks, they prioritize different goals: generation seeks high perceptual quality and diversity, while reconstruction focuses on data fidelity and faithfulness. In this work, we introduce a \"generative model zoo\" and systematically analyze how modern latent diffusion models and autoregressive models navigate the reconstruction-generation spectrum. We benchmark a suite of generative models across representative cardiac medical imaging tasks, focusing on image inpainting with varying masking ratios and sampling strategies, as well as unconditional image generation. Our findings show that diffusion models offer superior perceptual quality for unconditional generation but tend to hallucinate as masking ratios increase, whereas autoregressive models maintain stable perceptual performance across masking levels, albeit with generally lower fidelity.",
+   "authors": [
+    "Niklas Bubeck",
+    "Yundi Zhang",
+    "Suprosanna Shit",
+    "Daniel Rueckert",
+    "Jiazhen Pan"
+   ]
+  },
+  "2508.00923": {
+   "abstract": "Large language models (LLMs) are increasingly used to answer health-related questions and support healthcare workflows, yet evidence for their safety still relies heavily on static benchmarks that can rapidly become obsolete or be optimized against. Here we introduce a Dynamic, Automatic, and Systematic (DAS) red-teaming audit framework that continuously stress-tests LLMs for health across four safety-critical axes: robustness, privacy, bias/fairness, and hallucination/factual inaccuracies. Validated against board-certified clinicians with high concordance, a suite of adversarial agents autonomously mutates health-related test cases to uncover vulnerabilities in real time. Applying DAS to 15 proprietary and open-source LLMs revealed a profound gap between high static benchmark performance and low dynamic reliability--the \"Benchmarking Gap\". Despite median MedQA accuracy exceeding 80\\%, 94\\% of previously correct answers failed under dynamic robustness testing. This brittleness generalized to the realistic, open-ended HealthBench dataset, where top-tier models exhibited failure rates exceeding 70\\% and sharp shifts in model rankings across evaluations, suggesting that high scores on established static benchmarks may reflect superficial memorization. We observed similarly high failure rates across other domains: privacy leaks were elicited in 86\\% of scenarios, cognitive-bias priming altered recommendations in 81\\% of fairness tests, and hallucination rates exceeded 74\\% in widely used models. By converting LLM safety evaluation for health from a static checklist into a living adversarial audit, DAS provides a scalable framework for surfacing latent risks before such systems are deployed in consumer-facing health assistants, clinician-facing tools, and broader healthcare workflows. Code is available at https://github.com/JZPeterPan/DAS-Medical-Red-Teaming-Agents.",
+   "authors": [
+    "Jiazhen Pan",
+    "Bailiang Jian",
+    "Paul Hager",
+    "Yundi Zhang",
+    "Che Liu",
+    "Friederike Jungmann",
+    "Hongwei Bran Li",
+    "Julian Canisius",
+    "Chenyu You",
+    "Junde Wu",
+    "Jiayuan Zhu",
+    "Fenglin Liu",
+    "Yuyuan Liu",
+    "Niklas Bubeck",
+    "Moritz Knolle",
+    "Chen Chen",
+    "Christian Wachinger",
+    "Zhenyu Gong",
+    "Cheng Ouyang",
+    "Georgios Kaissis",
+    "Benedikt Wiestler",
+    "Daniel Rueckert"
+   ]
+  },
+  "2508.13826": {
+   "abstract": "Cardiac Magnetic Resonance (CMR) imaging is a critical tool for diagnosing and managing cardiovascular disease, yet its utility is often limited by the sparse acquisition of 2D short-axis slices, resulting in incomplete volumetric information. Accurate 3D reconstruction from these sparse slices is essential for comprehensive cardiac assessment, but existing methods face challenges, including reliance on predefined interpolation schemes (e.g., linear or spherical), computational inefficiency, and dependence on additional semantic inputs such as segmentation labels or motion data. To address these limitations, we propose a novel Cardiac Latent Interpolation Diffusion (CaLID) framework that introduces three key innovations. First, we present a data-driven interpolation scheme based on diffusion models, which can capture complex, non-linear relationships between sparse slices and improves reconstruction accuracy. Second, we design a computationally efficient method that operates in the latent space and speeds up 3D whole-heart upsampling time by a factor of 24, reducing computational overhead compared to previous methods. Third, with only sparse 2D CMR images as input, our method achieves SOTA performance against baseline methods, eliminating the need for auxiliary input such as morphological guidance, thus simplifying workflows. We further extend our method to 2D+T data, enabling the effective modeling of spatiotemporal dynamics and ensuring temporal coherence. Extensive volumetric evaluations and downstream segmentation tasks demonstrate that CaLID achieves superior reconstruction quality and efficiency. By addressing the fundamental limitations of existing approaches, our framework advances the state of the art for spatio and spatiotemporal whole-heart reconstruction, offering a robust and clinically practical solution for cardiovascular imaging.",
+   "authors": [
+    "Niklas Bubeck",
+    "Suprosanna Shit",
+    "Chen Chen",
+    "Can Zhao",
+    "Pengfei Guo",
+    "Dong Yang",
+    "Georg Zitzlsberger",
+    "Daguang Xu",
+    "Bernhard Kainz",
+    "Daniel Rueckert",
+    "Jiazhen Pan"
+   ]
+  },
+  "2510.09365": {
+   "abstract": "Magnetic resonance imaging (MRI) inpainting supports numerous clinical and research applications. We introduce the first generative model that conditions on voxel-level, continuous tumor concentrations to synthesize high-fidelity brain tumor MRIs. For the BraTS 2025 Inpainting Challenge, we adapt this architecture to the complementary task of healthy tissue restoration by setting the tumor concentrations to zero. Our latent diffusion model conditioned on both tissue segmentations and the tumor concentrations generates 3D spatially coherent and anatomically consistent images for both tumor synthesis and healthy tissue inpainting. For healthy inpainting, we achieve a PSNR of 18.5, and for tumor inpainting, we achieve 17.4. Our code is available at: https://github.com/valentin-biller/ldm.git",
+   "authors": [
+    "Valentin Biller",
+    "Lucas Zimmer",
+    "Ayhan Can Erdur",
+    "Sandeep Nagar",
+    "Daniel Rückert",
+    "Niklas Bubeck",
+    "Jonas Weidner"
+   ]
+  },
+  "2603.04058": {
+   "abstract": "Glioblastoma exhibits diverse, infiltrative, and patient-specific growth patterns that are only partially visible on routine MRI, making it difficult to reliably assess true tumor extent and personalize treatment planning and follow-up. We present a biophysically-conditioned generative framework that synthesizes biologically realistic 3D brain MRI volumes from estimated, spatially continuous tumor-concentration fields. Our approach combines a generative model with tumor-infiltration maps that can be propagated through time using a biophysical growth model, enabling fine-grained control over tumor shape and growth while preserving patient anatomy. This enables us to synthesize consistent tumor growth trajectories directly in the space of real patients, providing interpretable, controllable estimation of tumor infiltration and progression beyond what is explicitly observed in imaging. We evaluate the framework on longitudinal glioblastoma cases and demonstrate that it can generate temporally coherent sequences with realistic changes in tumor appearance and surrounding tissue response. These results suggest that integrating mechanistic tumor growth priors with modern generative modeling can provide a practical tool for patient-specific progression visualization and for generating controlled synthetic data to support downstream neuro-oncology workflows. In longitudinal extrapolation, we achieve a consistent 75% Dice overlap with the biophysical model while maintaining a constant PSNR of 25 in the surrounding tissue. Our code is available at: https://github.com/valentin-biller/lgm.git",
+   "authors": [
+    "Valentin Biller",
+    "Niklas Bubeck",
+    "Lucas Zimmer",
+    "Ayhan Can Erdur",
+    "Sandeep Nagar",
+    "Anke Meyer-Baese",
+    "Daniel Rückert",
+    "Benedikt Wiestler",
+    "Jonas Weidner"
+   ]
+  },
+  "2603.09945": {
+   "abstract": "Conventional clinical CMR pipelines rely on a sequential \"reconstruct-then-analyze\" paradigm, forcing an ill-posed intermediate step that introduces avoidable artifacts and information bottlenecks. This creates a fundamental mathematical paradox: it attempts to recover high-dimensional pixel arrays (i.e., images) from undersampled k-space, rather than directly extracting the low-dimensional physiological labels actually required for diagnosis. To unlock the direct diagnostic potential of k-space, we propose k-MTR (k-space Multi-Task Representation), a k-space representation learning framework that aligns undersampled k-space data and fully-sampled images into a shared semantic manifold. Leveraging a large-scale controlled simulation of 42,000 subjects, k-MTR forces the k-space encoder to restore anatomical information lost to undersampling directly within the latent space, bypassing the explicit inverse problem for downstream analysis. We demonstrate that this latent alignment enables the dense latent space embedded with high-level physiological semantics directly from undersampled frequencies. Across continuous phenotype regression, disease classification, and anatomical segmentation, k-MTR achieves highly competitive performance against state-of-the-art image-domain baselines. By showcasing that precise spatial geometries and multi-task features can be successfully recovered directly from the k-space representations, k-MTR provides a robust architectural blueprint for task-aware cardiac MRI workflows.",
+   "authors": [
+    "Yundi Zhang",
+    "Sevgi Gokce Kafali",
+    "Niklas Bubeck",
+    "Daniel Rueckert",
+    "Jiazhen Pan"
+   ]
+  },
+  "2604.10904": {
+   "abstract": "AI-based image reconstruction models are increasingly deployed in clinical workflows to improve image quality from noisy data, such as low-dose X-rays or accelerated MRI scans. However, these models are typically evaluated using pixel-level metrics like PSNR, leaving their impact on downstream diagnostic performance and fairness unclear. We introduce a scalable evaluation framework that applies reconstruction and diagnostic AI models in tandem, which we apply to two tasks (classification, segmentation), three reconstruction approaches (U-Net, GAN, diffusion), and two data types (X-ray, MRI) to assess the potential downstream implications of reconstruction. We find that conventional reconstruction metrics poorly track task performance, where diagnostic accuracy remains largely stable even as reconstruction PSNR declines with increasing image noise. Fairness metrics exhibit greater variability, with reconstruction sometimes amplifying demographic biases, particularly regarding patient sex. However, the overall magnitude of this additional bias is modest compared to the inherent biases already present in diagnostic models. To explore potential bias mitigation, we adapt two strategies from classification literature to the reconstruction setting, but observe limited efficacy. Overall, our findings emphasize the importance of holistic performance and fairness assessments throughout the entire medical imaging workflow, especially as generative reconstruction models are increasingly deployed.",
+   "authors": [
+    "Matteo Wohlrapp",
+    "Niklas Bubeck",
+    "Daniel Rueckert",
+    "William Lotter"
+   ]
+  },
+  "2609.24691": {
+   "abstract": "Latent diffusion models now dominate medical image generation, and every such pipeline rests on a \\emph{tokenizer} that compresses images into the latent codes for image generation to operate on. Thereby, the tokenizer choice bounds every downstream task from reconstruction fidelity and generation quality to the representations available for downstream analysis. Yet, medical imaging pipelines routinely utilize tokenizers from natural imaging on the hypothesis that their behavior carries over. However, this is an assumption never tested in the medical imaging regime, where datasets are orders of magnitude smaller and images exhibit far lower inter-sample variance. We present a systematic evaluation of medical image tokenizers evaluating thirty configurations across ten model families on twelve datasets at three compression factors, spanning reconstruction, generation, latent geometry, downstream classification, and memorization. We find that (1) performance on image reconstruction and generation strongly correlate, unlike prior reports on natural images; (2) modern tokenizers use nearly all of their codebook entries, but still leave most of the latent space unused; (3) training-set memorization is mild and is further suppressed by stronger latent space compression; and (4) discrete quantization can largely preserve downstream classification, with lookup-free schemes being the main exception.",
+   "authors": [
+    "Niklas Bubeck",
+    "Yundi Zhang",
+    "Vasiliki Sideri-Lampretsa",
+    "Julian McGinnis",
+    "Jiancheng Yang",
+    "Daniel Rueckert",
+    "Jiazhen Pan"
+   ]
+  },
+  "2612.22206": {
+   "abstract": "Routine cardiac magnetic resonance (CMR) imaging acquires thick two-dimensional slices separated by large gaps. This leaves the anatomy between imaging planes unobserved, making volumetric reconstruction ill-posed. Continuous representations offer acquisition-aware reconstruction, but conventional implicit and explicit methods require subject-specific optimization and rely on their inductive biases to interpolate missing anatomy. We propose to amortize this inverse problem across a population by learning a conditional flow-matching model that generates continuous anisotropic 3D Gaussian representations directly from sparse CMR slices. With alternating short-axis slices withheld, our method generates a compact continuous representation in $0.27$s, approximately $63\\times$ faster than per-subject Gaussian fitting and $144\\times$ faster than SIREN, while improving withheld-slice PSNR by $1.28$dB over the strongest baseline. The advantage increases with input sparsity. By varying the training-time balance between parameter-space flow matching and image-space photometric supervision, we investigate the resulting trade-off between distortion, perceptual quality, and predictive variability. Our findings distinguish the role of photometric supervision in improving conditioning from its role in contracting sample variability, motivating a perception-distortion interpretation.",
+   "authors": [
+    "Niklas Bubeck",
+    "Nil Stolt-Anso",
+    "Daniel Rueckert"
+   ]
+  }
+ },
+ "sites": {
+  "CMR-Gaussian-Prior": "2026-12-16T16:45:59Z",
+  "MedLat": "2026-10-23T09:41:28Z",
+  "rethinking-medical-tokenization": "2026-11-20T14:34:03Z",
+  "torch-align-med": "2026-04-30T14:08:49Z",
+  "torch-fidelity-med": "2026-10-07T11:25:40Z"
+ }
+}

@@ -1,0 +1,8 @@
+inter-latin.woff2
+  Inter, Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+  SIL Open Font License 1.1, https://openfontlicense.org
+
+icons-solid.woff2, icons-brands.woff2
+  A subset (only the icons this site uses) of Font Awesome Free 6.0.0 by @fontawesome
+  https://fontawesome.com, Copyright 2022 Fonticons, Inc.
+  Font: SIL Open Font License 1.1. Icons: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/

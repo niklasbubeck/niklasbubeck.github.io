@@ -287,56 +287,6 @@
         }
     }
 
-    /* ---- keep only the visible embeds alive --------------------------------
-       The publication slides embed a PDF viewer each and the project slides
-       embed the project's own live site — twelve nested documents, every one
-       with its own style engine, layers and scripts. `loading="lazy"` defers
-       them, but in a horizontal track every panel sits within a viewport of
-       the fold, so they all wake and then stay awake. This parks the src of
-       any embed that is not on screen and restores it when it scrolls back. */
-    function tameFrames() {
-        if (!window.IntersectionObserver) { return; }
-        var frames = document.querySelectorAll('.publications-viewport iframe, .github-projects-viewport iframe');
-        for (var k = 0; k < frames.length; k++) {
-            var f = frames[k];
-            if (f.getAttribute('data-tamed')) { continue; }
-            f.setAttribute('data-tamed', '1');
-            var scroller = closest(f, '.publications-viewport, .github-projects-viewport');
-            new IntersectionObserver(onFrameSeen, { root: scroller, threshold: 0.01 }).observe(f);
-        }
-    }
-
-    function onFrameSeen(entries) {
-        for (var k = 0; k < entries.length; k++) {
-            entries[k].target.__inCarousel = entries[k].isIntersecting;
-            applyFrame(entries[k].target);
-        }
-    }
-
-    /* live only when it is both the carousel's current slide and on the planet
-       you are actually standing on, so reading About runs no PDF viewer and no
-       embedded site at all */
-    function applyFrame(f) {
-        var panel = closest(f, '.panel');
-        var here = panel && stops[journey.index] && stops[journey.index].el === panel;
-        if (f.__inCarousel && here) {
-            var parked = f.getAttribute('data-src');
-            if (parked) {
-                f.removeAttribute('data-src');
-                f.src = parked;
-            }
-        } else if (f.src && f.src !== 'about:blank') {
-            f.setAttribute('data-src', f.src);
-            f.src = 'about:blank';
-        }
-    }
-
-    function applyFrames() {
-        tameFrames();
-        var frames = document.querySelectorAll('.publications-viewport iframe, .github-projects-viewport iframe');
-        for (var k = 0; k < frames.length; k++) { applyFrame(frames[k]); }
-    }
-
     /* ---- the dark forest ---------------------------------------------------
        Ten seconds without a touch and the stars go out, because the ones still
        shining are the ones that have not learned to hide yet. Any input at all
@@ -743,11 +693,6 @@
     track.addEventListener('scroll', stirForest, { passive: true });
     window.addEventListener('scroll', stirForest, { passive: true });
     stirForest();
-    /* the carousels render after their fetches, so watch for the embeds arriving */
-    if (window.MutationObserver) {
-        new MutationObserver(tameFrames).observe(document.body, { childList: true, subtree: true });
-    }
-    document.addEventListener('journey:arrive', applyFrames);
     window.addEventListener('keydown', onKey);
     document.addEventListener('click', onClick);
     window.addEventListener('hashchange', onHashChange);
@@ -1485,7 +1430,7 @@
     }
 
     /* ---- research visuals: a 3D scene per research area, on hover ----
-       three.js (r128, cdnjs) and research-viz.js load once Research is a
+       three.js (r128, assets/vendor) and research-viz.js load once Research is a
        stop away, while the page is idle, and only on the desktop journey:
        phones, the plain page and reduced motion never fetch them. The
        module rides on this file's ?v= stamp, so a release refreshes both. */
@@ -1494,7 +1439,7 @@
         var m = me && /[?&]v=(\d+)/.exec(me.src);
         return 'research-viz.js' + (m ? '?v=' + m[1] : '');
     })();
-    var THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    var THREE_SRC = 'assets/vendor/three-r128.min.js';
     var vizState = 0;   /* 0 idle · 1 queued or loading · 2 ready · -1 failed */
 
     function addScript(src, done) {

@@ -1,84 +1,49 @@
-# Personal Research Portfolio
+# niklasbubeck.com
 
-A dynamic, responsive personal portfolio website for academic researchers, featuring automatic integration with Semantic Scholar API for publications and research data.
+My personal website: a static page on GitHub Pages, without a framework or a build step for the page itself.
 
-## 🌟 Features
+The site reads as one flight from Earth to Neptune. On a desktop you travel sideways from planet to planet (wheel, arrow keys, swipe or menu); on phones and upright tablets the same trip runs top to bottom. Visitors who prefer reduced motion, choose the list view in the navbar or have no JavaScript get a plain page with the same content.
 
-- **Dynamic Publications**: Automatically fetches and displays publications from Semantic Scholar
-- **Planet Journey**: The site reads as one flight from Earth to Neptune — on desktop you travel left to right between planets (wheel, arrow keys, swipe or the flight path in the navbar), on phones the same trip runs top to bottom. A rocket flies along with you.
-- **Space-themed Design**: CSS-drawn rocket, Earth and planets on a deep-space sky, with each section on a "logbook" card
-- **Responsive Layout**: Optimized for desktop, tablet, and mobile devices
-- **Always a plain page underneath**: `prefers-reduced-motion`, the list-view toggle in the navbar and visitors without JavaScript get the original vertical site, so search engines and assistive technology see every section as before
-- **Publication Filtering**: Advanced search, sort, and category filtering
-- **Statistics Animation**: Real-time academic metrics display
-- **Professional Sections**: Research, industry experience, organizations, and contact
+## Files
 
-## 🔧 Technologies Used
+| | |
+|---|---|
+| `index.html` | the whole page |
+| `styles.css` | the plain page, fonts and icons |
+| `journey.css`, `journey.js` | the planet journey |
+| `mobile.css` | phones and tablets |
+| `carousel.js` | arrows and dots for papers and projects |
+| `script.js` | menu, dark mode, contact form |
+| `research-viz.js`, `assets/vendor/` | the 3D scenes in Research (three.js), loaded on desktop only |
+| `legal.html` | legal notice and privacy |
 
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **API Integration**: Semantic Scholar API
-- **Animations**: CSS keyframes, Intersection Observer API
-- **Icons**: Font Awesome
-- **Responsive**: CSS Grid & Flexbox
-- **Performance**: Lazy loading, caching, optimized assets
+The page loads nothing from other servers.
 
-## 📚 Sections
+## Publications and projects
 
-1. **Hero Section**: Space-themed introduction with animated elements
-2. **About**: Personal background and research interests
-3. **Research**: Research focus areas and methodologies
-4. **Publications**: Dynamic publication list with filtering and pagination
-5. **Industry Experience**: Professional work history
-6. **Organizations**: Academic societies and club activities
-7. **Contact**: Contact form and social links
+Both sections are generated into `index.html`, between the `START` and `END` comments. Do not edit there; edit these files instead:
 
-## 🚀 Quick Start
+- `data/papers.json`: order, summaries, venue names, project and code links
+- `data/projects.json`: titles, texts and order
 
-1. Clone this repository
-2. Update the Semantic Scholar ID in `scholar-integration.js`:
-   ```javascript
-   constructor(semanticScholarId = 'YOUR_SEMANTIC_SCHOLAR_ID') {
-   ```
-3. Customize personal information in `index.html`
-4. Update contact details and social links
-5. Deploy to GitHub Pages or any web server
+Then run
 
-## 📖 Configuration
+```
+python3 scripts/build_publications.py   # Semantic Scholar and arXiv
+python3 scripts/build_projects.py       # GitHub
+```
 
-### Semantic Scholar Integration
-- Find your Semantic Scholar profile URL
-- Extract the author ID (number after `/author/`)
-- Update the ID in `scholar-integration.js`
+A GitHub Action does the same every Monday, so new papers, citation counts and stars appear on their own. The preview pictures need `pdftoppm`, Chrome and Pillow.
 
-### Personal Information
-- Update name, affiliation, and bio in `index.html`
-- Modify research interests and experience sections
-- Update contact information and social links
+News, About and Contact are written by hand in `index.html`.
 
-### Styling Customization
-- Colors and themes can be modified in `styles.css`
-- The phone and tablet layout lives in `mobile.css` (loaded last; a desktop window matches none of it)
-- Hero section animations can be adjusted
-- Responsive breakpoints can be customized
+## Working on it
 
-## 🔗 Live Demo
+```
+python3 -m http.server          # preview at http://localhost:8000
+python3 scripts/bump_assets.py  # before committing a change to a .css or .js file
+```
 
-Visit the live site: [Your GitHub Pages URL]
+## License
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🤝 Contributing
-
-Feel free to fork this project and submit pull requests for improvements!
-
-## 📞 Contact
-
-- **Email**: niklas.bubeck@gmail.com
-- **LinkedIn**: [Your LinkedIn Profile]
-- **GitHub**: [Your GitHub Profile]
-
----
-
-⭐ Star this repository if you found it helpful!
+The code is under the [MIT License](LICENSE). This does not cover the texts, the photo, or the previews of papers and project pages in `assets/`. Fonts and icons have their own licenses, see `assets/fonts/LICENSES.txt`.

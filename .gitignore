@@ -56,4 +56,10 @@ debug_api.html
 test.html
 
 # Personal CV — do not publish
-cv_bubeck.pdf
+cv_*.pdf
+
+# Python
+__pycache__/
+
+# Video and slide material kept beside the site, not part of it
+assets/projects/

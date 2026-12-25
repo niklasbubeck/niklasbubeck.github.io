@@ -1,0 +1,27 @@
+{
+  "_readme": "Hand-edited texts for the Projects section. scripts/build_projects.py lists every public repository that has GitHub Pages switched on; one without an entry here shows its repository name and GitHub description. 'order' lists what comes first, 'hide' what stays off the page.",
+  "order": ["CMR-Gaussian-Prior", "MedLat", "rethinking-medical-tokenization", "torch-fidelity-med", "torch-align-med"],
+  "hide": ["niklasbubeck.github.io"],
+  "projects": {
+    "CMR-Gaussian-Prior": {
+      "title": "From Fitting to Sampling",
+      "text": "A generative prior that turns a few cardiac MRI slices into a continuous 3D Gaussian heart, with interactive figures and code."
+    },
+    "MedLat": {
+      "title": "MedLat",
+      "text": "A plug-and-play PyTorch library for generative imaging: tokenizers, diffusion transformers and autoregressive models from one registry, in 2D and 3D."
+    },
+    "rethinking-medical-tokenization": {
+      "title": "What Makes a Good Medical Image Tokenizer?",
+      "text": "Thirty tokenizer setups on twelve medical datasets: results, figures and the code to reproduce them."
+    },
+    "torch-fidelity-med": {
+      "title": "torch-fidelity-med",
+      "text": "Quality metrics for generated medical images, such as FID, KID and MS-SSIM, with medically pretrained feature extractors. A fork of torch-fidelity."
+    },
+    "torch-align-med": {
+      "title": "torch-align-med",
+      "text": "Measures how well two latent spaces agree semantically, for natural images, medical images and 3D volumes."
+    }
+  }
+}

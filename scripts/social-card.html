@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- The picture shown when a link to the site is shared (assets/social-card.jpg).
+     To make it again: python3 scripts/make_social_card.py -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Social card</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+    body { width: 1200px; height: 630px; overflow: hidden; background: #020203; color: #fff; position: relative; }
+    canvas { position: absolute; inset: 0; }
+    .text { position: absolute; left: 84px; top: 150px; width: 640px; }
+    .text h1 { font-size: 84px; line-height: 1.05; font-weight: 500; color: #E5C26B; letter-spacing: 0.005em; }
+    .text .role { margin-top: 26px; line-height: 1.4; font-size: 33px; font-weight: 500; color: rgba(255,255,255,.95); }
+    .text .topics { margin-top: 18px; font-size: 27px; line-height: 1.45; color: rgba(255,255,255,.76); }
+    .url { position: absolute; left: 84px; bottom: 58px; font-size: 24px; color: rgba(255,255,255,.6); }
+    .photo { position: absolute; right: 92px; top: 135px; width: 360px; height: 360px; border-radius: 50%; object-fit: cover; border: 6px solid #35608a; box-shadow: 0 0 60px rgba(100,181,246,.45); }
+    .ring { position: absolute; right: 2px; top: 45px; width: 540px; height: 540px; border-radius: 50%; border: 2px solid rgba(100,181,246,.4); transform: rotate(-28deg) scaleY(.72); box-shadow: 0 0 30px rgba(100,181,246,.2); }
+    .ring.b { transform: rotate(52deg) scaleY(.62); border-color: rgba(212,160,85,.28); box-shadow: none; }
+</style>
+</head>
+<body>
+<canvas width="1200" height="630"></canvas>
+<div class="ring"></div><div class="ring b"></div>
+<img class="photo" src="../assets/profile_picture.jpg" alt="">
+<div class="text">
+    <h1>Niklas Bubeck</h1>
+    <p class="role">PhD Candidate at TUM<br>AI for Medical Imaging</p>
+    <p class="topics">Generative models, cardiac MRI<br>and medical image tokenization</p>
+</div>
+<p class="url">niklasbubeck.com</p>
+<script>
+    /* the same stars every time */
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const c = document.querySelector('canvas').getContext('2d');
+    const g = c.createRadialGradient(420, 330, 0, 420, 330, 760);
+    g.addColorStop(0, 'rgba(70,76,120,.30)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(0, 0, 1200, 630);
+    for (let i = 0; i < 260; i++) {
+        c.fillStyle = `rgba(255,251,244,${0.2 + rnd() * 0.7})`;
+        c.beginPath(); c.arc(rnd() * 1200, rnd() * 630, 0.5 + Math.pow(rnd(), 4) * 1.8, 0, 7); c.fill();
+    }
+</script>
+</body>
+</html>

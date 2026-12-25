@@ -1,0 +1,80 @@
+{
+  "_readme": "Hand-edited settings for the Publications section. scripts/build_publications.py reads this file, gets the paper list from Semantic Scholar and the author names from arXiv, and writes the slides into index.html. New papers appear on their own; add an entry here only to change how one looks. Papers are keyed by arXiv id.",
+  "first": [
+    "2612.22206",
+    "2609.24691",
+    "2508.13826",
+    "2507.19186"
+  ],
+  "papers": {
+    "2612.22206": {
+      "summary": "Turns a few MRI slices into a continuous 3D Gaussian heart in 0.27 s, up to 144× faster than fitting each patient, and more accurate on unseen slices.",
+      "project": "https://niklasbubeck.com/CMR-Gaussian-Prior/",
+      "code": "https://github.com/niklasbubeck/CMR-Gaussian-Prior"
+    },
+    "2609.24691": {
+      "venue": "WACV",
+      "tile": "WACV",
+      "year": 2027,
+      "summary": "Thirty tokenizer setups compared on twelve medical datasets. Reconstruction and generation quality go hand in hand, unlike in natural images.",
+      "project": "https://niklasbubeck.com/rethinking-medical-tokenization/",
+      "code": "https://github.com/niklasbubeck/rethinking-medical-tokenization"
+    },
+    "2508.13826": {
+      "summary": "A latent diffusion model fills in the anatomy between sparse slices, 24× faster than earlier methods and without segmentation or motion data."
+    },
+    "2507.19186": {
+      "summary": "Diffusion looks better but hallucinates as more of the image is missing; autoregressive models stay stable, at generally lower fidelity."
+    },
+    "2508.00923": {
+      "summary": "Adversarial agents keep testing language models on health questions. 94% of previously correct answers failed under dynamic testing.",
+      "code": "https://github.com/JZPeterPan/DAS-Medical-Red-Teaming-Agents"
+    },
+    "2603.04058": {
+      "summary": "Synthesizes 3D brain MRI of a growing glioblastoma by steering a generative model with a biophysical tumor growth model.",
+      "code": "https://github.com/valentin-biller/lgm"
+    },
+    "2604.10904": {
+      "venue": "Medical Imaging with Deep Learning (MIDL)",
+      "tile": "MIDL",
+      "summary": "Diagnostic accuracy stays largely stable as image quality drops, but AI reconstruction sometimes amplifies demographic bias."
+    },
+    "2603.09945": {
+      "summary": "Predicts heart phenotypes, diseases and segmentations directly from undersampled k-space, without reconstructing an image first."
+    },
+    "2510.09365": {
+      "summary": "Conditioned on continuous tumor concentrations, it synthesizes brain tumor MRI and, with the tumor set to zero, restores healthy tissue.",
+      "code": "https://github.com/valentin-biller/lgm"
+    }
+  },
+  "venues": {
+    "IEEE Transactions on Medical Imaging": {
+      "name": "IEEE Transactions on Medical Imaging",
+      "tile": "IEEE TMI"
+    },
+    "International Conference on Medical Image Computing and Computer-Assisted Intervention": {
+      "name": "MICCAI",
+      "tile": "MICCAI"
+    },
+    "DGM4MICCAI@MICCAI": {
+      "name": "DGM4MICCAI Workshop at MICCAI",
+      "tile": "MICCAI"
+    },
+    "BraTS-Lighthouse/AIMS-TBI@MICCAI": {
+      "name": "BraTS-Lighthouse at MICCAI",
+      "tile": "MICCAI"
+    },
+    "Nature Health": {
+      "name": "Nature Health",
+      "tile": "Nature Health"
+    },
+    "arXiv.org": {
+      "name": "arXiv preprint",
+      "tile": "arXiv"
+    }
+  },
+  "names": {
+    "Daniel Rückert": "Daniel Rueckert",
+    "Nil Stolt-Anso": "Nil Stolt-Ansó"
+  }
+}

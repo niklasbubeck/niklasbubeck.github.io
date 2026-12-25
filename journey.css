@@ -40,7 +40,24 @@ html.journey .panel-card {
     --accent-primary: #9DB096;
     --accent-secondary: #D9A857;
     --accent-soft: rgba(157, 176, 150, 0.12);
+    --accent-text: #D9A857;
     color: var(--text-color);
+}
+
+/* The bar above the night sky is dark in both colour modes, and the switch
+   between them, which would change nothing here, is only on the plain page */
+html.journey .navbar {
+    --nav-bg: rgba(12, 12, 16, 0.82);
+    --nav-bg-scrolled: rgba(12, 12, 16, 0.9);
+    --bg-color: #0E0E12;
+    --text-color: #EDE6D8;
+    --text-muted: #B3A99C;
+    --border-color: rgba(237, 230, 216, 0.14);
+    --accent-primary: #9DB096;
+}
+
+html.journey #dark-mode-toggle {
+    display: none;
 }
 
 /* The stat tiles and the contact form float free too (styles.css gives them a
@@ -60,8 +77,6 @@ body.dark-mode .panel-card .contact-form {
    research tilt-on-hover (script.js) has no card left to tilt, so it stays
    flat here. */
 html.journey .panel-card .research-card,
-html.journey .panel-card .publication-card,
-html.journey .panel-card .github-project-card,
 html.journey .panel-card .publications-viewport,
 html.journey .panel-card .github-projects-viewport {
     background: transparent !important;
@@ -309,15 +324,10 @@ html.journey-h .hero.panel {
     min-height: 0;
 }
 
-/* Keep the motto clear of the greeting on short viewports (768px tall) */
-html.journey-h .space-motto {
-    top: max(80px, calc(50% - 275px));
-}
-
 /* Narrower grids stack the hero text taller: lift and shrink the motto */
 @media (max-width: 1299px) {
     html.journey-h .space-motto {
-        top: 74px;
+        top: max(84px, calc(50% - 300px));
         font-size: 1.5rem;
     }
 }
@@ -394,12 +404,30 @@ html.journey-h .about-highlights {
     gap: 1.1rem;
 }
 
+html.journey-h .about-side {
+    gap: 1.25rem;
+}
+
 html.journey-h .about-stats {
-    gap: 1.1rem;
+    gap: 0.5rem 1.1rem;
 }
 
 html.journey-h .stat-item {
-    padding: 1.4rem 1rem;
+    padding: 0.4rem 1rem;
+}
+
+html.journey-h .stat-number {
+    font-size: 2.1rem;
+    margin-bottom: 0;
+}
+
+html.journey-h .about-news li {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+html.journey-h .about-news li + li {
+    margin-top: 0.5rem;
 }
 
 /* The publications card is the tallest: a tighter header keeps its dots in view at 900px */
@@ -466,7 +494,7 @@ html.journey-h .github-project-slide {
     grid-template-columns: 1fr minmax(150px, 240px);
 }
 
-html.journey-h .publication-slide-tldr:not(.publication-slide-tldr-empty) {
+html.journey-h .publication-slide-tldr {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -525,8 +553,7 @@ html.journey-h .form-group textarea {
 
     html.journey-h .publication-slide-tldr {
         font-size: 0.95rem;
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
+        line-height: 1.5;
     }
 
     html.journey-h .form-group input {
@@ -632,12 +659,32 @@ html.journey-h .research-card .research-tags {
         font-size: 0.9rem;
     }
 
+    html.journey-h .about .panel-card,
+    html.journey-h .publications .panel-card,
+    html.journey-h .github-projects .panel-card {
+        padding-top: 0.9rem;
+    }
+
+    html.journey-h .about .panel-card > .container,
+    html.journey-h .publications .panel-card > .container,
+    html.journey-h .github-projects .panel-card > .container {
+        padding-bottom: 0.75rem;
+    }
+
     html.journey-h .about .section-title,
     html.journey-h .research .section-title,
     html.journey-h .publications .section-title,
     html.journey-h .github-projects .section-title,
     html.journey-h .contact .section-title {
         font-size: 1.85rem;
+    }
+}
+
+@media (max-height: 660px) {
+    html.journey-h .publication-slide,
+    html.journey-h .github-project-slide {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
     }
 }
 
@@ -1095,7 +1142,7 @@ html.journey-h .jp-mars .jp-body {
 /* Jupiter: the giant rises from the bottom right, mostly below the fold;
    on a short screen it sinks further, clear of the centred research text */
 html.journey-h .jp-jupiter .jp-body {
-    --jp-y: calc(100% - 0.62 * var(--jp-size) + max(0px, (900px - 100vh) * 0.8));
+    --jp-y: calc(100% - 0.62 * var(--jp-size) + clamp(0px, (1000px - 100vh) * 0.5, 118px) + max(0px, (720px - 100vh) * 0.5));
     --jp-r: max(var(--jp-reach), calc((100vw - var(--card-w)) / 2 - 0.5 * var(--jp-size)));
 }
 
@@ -2229,6 +2276,10 @@ html.journey .publications-carousel-dot,
 html.journey .github-carousel-dot {
     position: relative;
     z-index: 1;
+}
+
+html.journey .publications-carousel-dot::before,
+html.journey .github-carousel-dot::before {
     width: 14px;
     height: 5px;
     border-radius: 3px;
