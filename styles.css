@@ -1194,7 +1194,8 @@ section {
 .highlight-item i {
     font-size: 1.15rem;
     color: var(--accent-primary);
-    min-width: 20px;
+    flex: 0 0 24px; /* the icons differ in width; the headings line up */
+    text-align: center;
     margin-top: 0.2rem;
 }
 
