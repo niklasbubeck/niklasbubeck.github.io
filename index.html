@@ -40,11 +40,11 @@
     <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1A1815" media="(prefers-color-scheme: dark)">
 
-    <script>document.documentElement.classList.add('js');(function(){try{if(localStorage.getItem('layout')==='list')return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=matchMedia('(min-width: 821px) and (min-height: 560px)').matches&&!matchMedia('(pointer: coarse) and (orientation: portrait), (pointer: coarse) and (max-width: 1023px)').matches;document.documentElement.classList.add('journey',h?'journey-h':'journey-v');}catch(e){}})();</script>
+    <script>document.documentElement.classList.add('js');(function(){try{if(localStorage.getItem('layout')==='list'&&!matchMedia('(pointer: coarse), (max-width: 768px)').matches)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=matchMedia('(min-width: 821px) and (min-height: 560px)').matches&&!matchMedia('(pointer: coarse) and (orientation: portrait), (pointer: coarse) and (max-width: 1023px)').matches;document.documentElement.classList.add('journey',h?'journey-h':'journey-v');}catch(e){}})();</script>
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=33">
-    <link rel="stylesheet" href="journey.css?v=33">
-    <link rel="stylesheet" href="mobile.css?v=33">
+    <link rel="stylesheet" href="styles.css?v=34">
+    <link rel="stylesheet" href="journey.css?v=34">
+    <link rel="stylesheet" href="mobile.css?v=34">
 
     <!-- Structured Data: Person -->
     <script type="application/ld+json">
@@ -750,7 +750,9 @@
                     <h3>News</h3>
                     <ul>
                         <li><time datetime="2026-12">Dec 2026</time> <a href="https://niklasbubeck.com/CMR-Gaussian-Prior/" target="_blank" rel="noopener">From Fitting to Sampling</a> is on arXiv, with code</li>
-                        <li><time datetime="2026-10">Oct 2026</time> Our <a href="https://niklasbubeck.com/rethinking-medical-tokenization/" target="_blank" rel="noopener">tokenizer study</a> is accepted at WACV 2027</li>
+                        <li><time datetime="2026-10">Oct 2026</time>
+                            <p>Our <a href="https://doi.org/10.1109/tmi.2026.3743631" target="_blank" rel="noopener">CaLID paper</a> is accepted at IEEE TMI</p>
+                            <p>Our <a href="https://niklasbubeck.com/rethinking-medical-tokenization/" target="_blank" rel="noopener">tokenizer study</a> is accepted at WACV 2027</p></li>
                         <li><time datetime="2026-09">Sep 2026</time> <a href="https://arxiv.org/abs/2603.04058" target="_blank" rel="noopener">TumorFlow</a> was presented at MICCAI 2026</li>
                         <li><time datetime="2026-07">Jul 2026</time> Our <a href="https://doi.org/10.1038/s44360-026-00152-8" target="_blank" rel="noopener">red-teaming paper</a> is out in Nature Health</li>
                     </ul>
@@ -875,7 +877,7 @@
     <div class="publication-slide" role="group" aria-roledescription="slide" aria-label="Publication 3 of 9">
         <div class="publication-slide-figure"><img src="assets/previews/papers/2508.13826.webp" alt="" width="480" height="640" loading="lazy" decoding="async"></div>
         <div class="publication-slide-content">
-            <p class="publication-slide-meta">IEEE Transactions on Medical Imaging · 2025</p>
+            <p class="publication-slide-meta">IEEE Transactions on Medical Imaging · 2026</p>
             <h3 class="publication-slide-title"><a href="https://arxiv.org/abs/2508.13826" target="_blank" rel="noopener">Latent Interpolation Learning Using Diffusion Models for Cardiac Volume Reconstruction</a></h3>
             <p class="publication-slide-authors"><span class="pub-authors-full"><strong>Niklas Bubeck</strong>, Suprosanna Shit, Chen Chen, Can Zhao, Pengfei Guo, Dong Yang, Georg Zitzlsberger, Daguang Xu, Bernhard Kainz, Daniel Rueckert, Jiazhen Pan</span><span class="pub-authors-short"><strong>Niklas Bubeck</strong>, Suprosanna Shit, Chen Chen, …, Jiazhen Pan</span></p>
             <p class="publication-slide-tldr">A latent diffusion model fills in the anatomy between sparse slices, 24× faster than earlier methods and without segmentation or motion data.</p>
@@ -1142,7 +1144,7 @@
                 <div class="container">
                     <div class="footer-content">
                         <p>&copy; <span id="copyright-year">2026</span> Niklas Bubeck · <a href="legal.html">Legal &amp; privacy</a></p>
-                        <p>Last updated: <time id="last-updated" datetime="2026-12-25">December 25, 2026</time></p>
+                        <p>Last updated: <time id="last-updated" datetime="2026-12-27">December 27, 2026</time></p>
                     </div>
                 </div>
             </footer>
@@ -1151,9 +1153,9 @@
     </section>
     </main>
 
-    <script src="journey.js?v=33"></script>
-    <script src="script.js?v=33"></script>
-    <script src="carousel.js?v=33"></script>
+    <script src="journey.js?v=34"></script>
+    <script src="script.js?v=34"></script>
+    <script src="carousel.js?v=34"></script>
 </body>
 </html>
 

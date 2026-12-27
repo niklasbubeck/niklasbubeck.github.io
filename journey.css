@@ -431,7 +431,7 @@ html.journey-h .about-news li + li {
 }
 
 /* Small windows: the news needs the room, and every item should fit on one line */
-@media (max-height: 700px), (max-width: 1100px) {
+@media (max-height: 800px), (max-width: 1100px) {
     html.journey-h .stat-item {
         padding: 0 0.5rem;
     }
@@ -442,6 +442,12 @@ html.journey-h .about-news li + li {
 
     html.journey-h .about-side {
         gap: 0.9rem;
+    }
+}
+
+@media (max-height: 660px) {
+    html.journey-h .about-news li + li {
+        margin-top: 0.3rem;
     }
 }
 
@@ -2373,5 +2379,13 @@ html.journey .nav-logo h2 {
         right: 61px;
         transform: none;
         gap: 0.75rem;
+    }
+}
+
+/* Phones and tablets have one version, the journey: no way into the list there.
+   Same query as the script in index.html's head. */
+@media (pointer: coarse), (max-width: 768px) {
+    html.journey .jn-list-toggle.jn-to-list:not([hidden]) {
+        display: none;
     }
 }

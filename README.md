@@ -2,7 +2,7 @@
 
 My personal website: a static page on GitHub Pages, without a framework or a build step for the page itself.
 
-The site reads as one flight from Earth to Neptune. On a desktop you travel sideways from planet to planet (wheel, arrow keys, swipe or menu); on phones and upright tablets the same trip runs top to bottom. Visitors who prefer reduced motion, choose the list view in the navbar or have no JavaScript get a plain page with the same content.
+The site reads as one flight from Earth to Neptune. On a desktop you travel sideways from planet to planet (wheel, arrow keys, swipe or menu); on phones and upright tablets the same trip runs top to bottom. Visitors who prefer reduced motion, choose the list view in the navbar (desktop only) or have no JavaScript get a plain page with the same content.
 
 ## Files
 

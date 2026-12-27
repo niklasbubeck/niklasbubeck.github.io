@@ -1484,6 +1484,9 @@
    arrival announcements, focus management and the list-view
    toggle. Reads window.journey only; on the plain page it only
    offers the "journey view" button to visitors who opted out.
+   Phones and tablets have the journey only: journey.css hides the
+   list button there and the script in index.html's head ignores a
+   stored choice (same media query in both).
    ============================================================ */
 (function () {
     'use strict';

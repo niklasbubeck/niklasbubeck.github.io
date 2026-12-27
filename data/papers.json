@@ -21,6 +21,7 @@
       "code": "https://github.com/niklasbubeck/rethinking-medical-tokenization"
     },
     "2508.13826": {
+      "year": 2026,
       "summary": "A latent diffusion model fills in the anatomy between sparse slices, 24× faster than earlier methods and without segmentation or motion data."
     },
     "2507.19186": {

@@ -1245,6 +1245,10 @@ section {
     margin-top: 0.7rem;
 }
 
+.about-news li p + p {
+    margin-top: 0.25rem;
+}
+
 .about-news time {
     display: block;
     font-family: 'Georgia', 'Iowan Old Style', 'Palatino', serif;
