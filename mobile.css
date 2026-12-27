@@ -248,11 +248,11 @@
     .about-description {
         font-size: 1rem;
         line-height: 1.7;
-        margin-bottom: 1.5rem;
     }
 
-    .about-highlights {
-        gap: 1.1rem;
+    .about-wonder {
+        font-size: 1rem;
+        line-height: 1.7;
     }
 
     /* the four numbers in a 2 x 2 block (one per row took a whole screen) */

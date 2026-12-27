@@ -114,7 +114,7 @@ function initReveal() {
     const items = new IntersectionObserver(function(entries) {
         entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    document.querySelectorAll('.research-card, .highlight-item, .stat-item').forEach(el => {
+    document.querySelectorAll('.research-card, .stat-item').forEach(el => {
         el.classList.add('fade-in');
         items.observe(el);
     });
@@ -135,6 +135,16 @@ function initReveal() {
             sections.observe(section);
         });
     }, 500);
+}
+
+// The news list scrolls on desktop: it fades out at the bottom until its last
+// item is on screen (styles.css draws the fade)
+function initNews() {
+    const list = document.querySelector('.about-news ul');
+    if (!list || !window.IntersectionObserver) { return; }
+    new IntersectionObserver(function(entries) {
+        list.classList.toggle('more-below', !entries[entries.length - 1].isIntersecting);
+    }, { root: list, threshold: 0.9 }).observe(list.lastElementChild);
 }
 
 // The site has no server to send mail, so the form opens the visitor's own mail
@@ -190,6 +200,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initNavigation();
     initHeroPause();
     initReveal();
+    initNews();
     initContactForm();
     initCardTilt();
 });

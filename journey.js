@@ -23,9 +23,10 @@
        the wheel to actually stop rather than for a fixed time to elapse. That
        is what keeps a deliberate second scroll responsive: the old fixed 850ms
        lock swallowed it, so the page felt like it was ignoring you. */
-    var WHEEL = { tail: 4, threshold: 40, lock: 180, arm: 180, decay: 200, quiet: 120 };
+    var WHEEL = { tail: 4, threshold: 40, lock: 180, arm: 180, decay: 200, quiet: 120, hold: 400 };
     var FIELDS = 'input, textarea, select, [contenteditable]';
     var CAROUSELS = '.publications-viewport, .github-projects-viewport'; /* native horizontal scrollers */
+    var LISTS = '.about-news ul'; /* scrolls up and down inside its card */
     var CUE_H = '<span>Scroll, swipe or press → to launch</span><i class="fas fa-chevron-right"></i>';
 
     var journey = window.journey = {
@@ -73,6 +74,7 @@
     var vel = 0;
     var lockUntil = 0;
     var edgeArmedUntil = 0;
+    var listUntil = 0;
     var acc = 0;
     var lastWheelAt = 0;
     var quietUntil = 0;   /* a gesture is still running: wait for it to stop */
@@ -509,7 +511,7 @@
     }
 
     /* ---- input (horizontal mode) ---- */
-    /* Vertical wheel scrolls the card first, then pages; horizontal wheel (trackpad
+    /* Vertical wheel scrolls the news list or the card first, then pages; horizontal wheel (trackpad
        swipe, tilt wheel) pages too, since a short native swipe would only snap back.
        Form fields and the carousels (native horizontal scrollers) keep their wheel. */
     function onWheel(e) {
@@ -531,6 +533,15 @@
             return;
         }
         if (now < lockUntil) { e.preventDefault(); return; }
+        /* a list under the pointer goes first, and the spin that reached its end
+           never pages: only a wheel that rested for `hold` ms does */
+        var list = horizontal ? null : closest(e.target, LISTS);
+        if (list && (canScroll(list, d) || now < listUntil)) {
+            if (!canScroll(list, d)) { e.preventDefault(); }
+            listUntil = now + WHEEL.hold;
+            acc = 0;
+            return;
+        }
         var card = stops[journey.index].card;
         if (!horizontal && canScroll(card, d)) {
             /* outside the card the wheel has nothing to scroll; over a carousel a
@@ -598,8 +609,10 @@
             default: return;
         }
         e.preventDefault();
-        if (canScroll(card, dir)) {
-            card.scrollBy({ top: dir * (amount || card.clientHeight * 0.85), behavior: 'smooth' });
+        var list = closest(t, LISTS);
+        var box = canScroll(list, dir) ? list : card;
+        if (canScroll(box, dir)) {
+            box.scrollBy({ top: dir * (amount || box.clientHeight * 0.85), behavior: 'smooth' });
         } else {
             goTo(journey.index + dir);
         }

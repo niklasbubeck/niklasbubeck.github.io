@@ -33,7 +33,6 @@
 }
 .fas { font-family: 'Icons'; font-weight: 900; }
 .fab { font-family: 'Icons Brands'; font-weight: 400; }
-.fa-briefcase::before { content: "\f0b1"; }
 .fa-chevron-down::before { content: "\f078"; }
 .fa-chevron-left::before { content: "\f053"; }
 .fa-chevron-right::before { content: "\f054"; }
@@ -50,7 +49,6 @@
 .fa-rocket::before { content: "\f135"; }
 .fa-star::before { content: "\f005"; }
 .fa-sun::before { content: "\f185"; }
-.fa-users::before { content: "\f0c0"; }
 .fa-github::before { content: "\f09b"; }
 .fa-linkedin::before { content: "\f08c"; }
 .fa-orcid::before { content: "\f8d2"; }
@@ -109,6 +107,8 @@ body.dark-mode {
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    -webkit-text-size-adjust: 100%; /* tablets and phones held sideways enlarge some paragraphs otherwise */
+    text-size-adjust: 100%;
 }
 
 body {
@@ -1140,9 +1140,8 @@ section {
     background: var(--section-bg);
 }
 
-/* Links in the intro and the notes: sage to amber */
-.about-description a,
-.highlight-item a {
+/* Links in the intro: sage to amber */
+.about-description a {
     color: var(--accent-secondary);
     font-weight: 600;
     text-decoration: none;
@@ -1153,75 +1152,119 @@ section {
     transition: opacity 0.2s ease;
 }
 
-.about-description a:hover,
-.highlight-item a:hover {
+.about-description a:hover {
     opacity: 0.75;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
+/* Two columns that share their rows: intro | numbers, thought and poem | news */
 .about-content {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 4rem;
-    align-items: start;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    gap: 2.25rem 4rem;
 }
 
 .about-description {
     font-size: 1.1rem;
     color: var(--text-color);
-    margin-bottom: 2rem;
     line-height: 1.8;
 }
 
-.about-highlights {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+.about-description p,
+.about-wonder p {
+    text-wrap: pretty; /* no single word on the last line */
 }
 
-/* No card around these: they are three short notes, not three panels */
-.highlight-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 0;
-    background: transparent;
-    border-radius: 0;
-    box-shadow: none;
+.about-description p + p {
+    margin-top: 0.9rem;
 }
 
-.highlight-item i {
-    font-size: 1.15rem;
-    color: var(--accent-primary);
-    flex: 0 0 24px; /* the icons differ in width; the headings line up */
-    text-align: center;
-    margin-top: 0.2rem;
-}
-
-.highlight-item h3 {
+/* A thought and the poem behind it */
+.about-wonder {
     font-size: 1.1rem;
-    font-weight: 600;
+    line-height: 1.8;
     color: var(--text-color);
-    margin-bottom: 0.25rem;
 }
 
-.highlight-item p {
-    color: var(--text-muted);
+.about-wonder figure {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--accent-secondary);
+    font-family: 'Georgia', 'Iowan Old Style', 'Palatino', serif;
     font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.about-wonder blockquote {
+    margin: 0;
+    font-style: italic;
+}
+
+.about-wonder figcaption {
+    font-size: 0.9em;
+    color: var(--text-muted);
+}
+
+/* Wide columns: five lines on the left, four and the source on the right */
+@media (min-width: 1024px) {
+    .about-wonder figure {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+        column-gap: 1.5rem;
+        white-space: nowrap;
+    }
+
+    .about-wonder blockquote {
+        display: contents;
+    }
+
+    .about-wonder blockquote p:first-child {
+        grid-row: 1 / 3;
+    }
+
+    .about-wonder figcaption {
+        grid-column: 2;
+        align-self: end;
+    }
 }
 
 .about-stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
-    align-content: start;
+    align-self: center;
 }
 
-.about-side {
-    display: flex;
-    flex-direction: column;
-    gap: 2.25rem;
+/* The news is exactly as tall as the poem beside it: the list takes what the
+   heading leaves and scrolls. Touch screens held upright and phones show the
+   whole list instead, a scroller inside the scrolling page would catch the finger. */
+@media (min-width: 769px) {
+    html:not(.journey-v) .about-news {
+        display: flex;
+        flex-direction: column;
+        min-height: 10rem;
+    }
+
+    html:not(.journey-v) .about-news ul {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        margin-right: -1.25rem; /* the bar sits outside the column, the lines keep its full width */
+        padding-right: 0.5rem;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(138, 132, 120, 0.55) transparent;
+    }
+
+    /* set by script.js while the last item is out of sight */
+    html:not(.journey-v) .about-news ul.more-below {
+        -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+        mask: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+    }
 }
 
 .about-news h3 {
@@ -2032,6 +2075,8 @@ body.dark-mode .contact-form .btn-primary:hover {
 
     .about-content {
         grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-flow: row;
         gap: 2rem;
     }
 
@@ -2320,15 +2365,6 @@ body.dark-mode .nav-link {
 body.dark-mode .nav-logo h2 {
     color: var(--accent-primary) !important;
 }
-body.dark-mode .highlight-item {
-    background: transparent !important;
-    color: var(--text-color) !important;
-}
-
-body.dark-mode .highlight-item h3 {
-    color: #f0f0f0 !important;
-}
-
 body.dark-mode .contact-form {
     background: var(--card-bg) !important;
     color: var(--text-color) !important;
