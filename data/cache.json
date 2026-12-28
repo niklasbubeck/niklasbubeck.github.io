@@ -121,7 +121,7 @@
  },
  "sites": {
   "CMR-Gaussian-Prior": "2026-12-25T10:33:09Z",
-  "MedLat": "2026-12-25T10:32:59Z",
+  "MedLat": "2026-12-25T10:34:55Z",
   "rethinking-medical-tokenization": "2026-12-25T10:33:07Z",
   "torch-align-med": "2026-12-25T10:33:04Z",
   "torch-fidelity-med": "2026-12-25T10:33:02Z"
